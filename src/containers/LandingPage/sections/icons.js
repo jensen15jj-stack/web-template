@@ -63,6 +63,15 @@ const paths = {
       <path d="M10 8v4M14 8v4" />
     </>
   ),
+  paw: (
+    <>
+      <circle cx="7" cy="9.5" r="1.6" />
+      <circle cx="10.5" cy="6" r="1.6" />
+      <circle cx="13.5" cy="6" r="1.6" />
+      <circle cx="17" cy="9.5" r="1.6" />
+      <path d="M12 11c-2.6 0-5 3.4-5 5.6 0 1.6 1.2 2.4 2.6 2.4 1 0 1.6-.6 2.4-.6s1.4.6 2.4.6c1.4 0 2.6-.8 2.6-2.4 0-2.2-2.4-5.6-5-5.6Z" />
+    </>
+  ),
   briefcase: (
     <>
       <path d="M3.5 7.5h17v12h-17Z" />
@@ -137,6 +146,7 @@ const KEYWORD_ICONS = [
   [/yard|lawn|landscap|garden/i, 'leaf'],
   [/repair|handyman|fix/i, 'wrench'],
   [/clean/i, 'sparkles'],
+  [/\bpets?\b|\bdogs?\b|\bcats?\b/i, 'paw'],
   [/trade|electric|plumb|construction/i, 'hardhat'],
   [/professional|business|tutor|consult/i, 'briefcase'],
   [/identity|\bid\b/i, 'idcard'],

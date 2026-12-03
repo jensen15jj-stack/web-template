@@ -88,6 +88,12 @@ export const findProviderPageData = {
           'Trades'
         ),
         tile(
+          'pet-care',
+          'Pet Care',
+          'Dog walking, pet sitting, and drop-in visits.',
+          'pet-care'
+        ),
+        tile(
           'professional',
           'Professional Service',
           'Expertise for your household or business.',

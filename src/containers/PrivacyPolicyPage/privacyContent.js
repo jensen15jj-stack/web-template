@@ -15,7 +15,7 @@ We do not sell your personal information.
 We collect what you give us, what is created when you use the platform, and limited technical data.
 
 - **Account:** name, email, password, phone (optional), profile photo and bio. You provide these.
-- **Provider profile:** branch of service and service status (for example "Air Force Veteran"), listings, prices, service area, availability and photos. You provide these.
+- **Provider profile:** branch of service and service status (for example "Air Force Veteran" or "Army National Guard"), listings, prices, service area, availability and photos. You provide these.
 - **Bookings:** dates, times, services booked, prices, service fee, cancellations and reviews. These are created when you use the platform.
 - **Payments:** card details, payout bank account and the identity details Stripe requires. You enter these directly with Stripe.
 - **Messages:** messages between users and with us.

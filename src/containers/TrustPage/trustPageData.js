@@ -60,7 +60,7 @@ export const trustPageData = {
         badgeBlock(
           'badge-military-service',
           'Military service',
-          'Our team reviewed proof of current or prior service in the U.S. Armed Forces: active duty, National Guard, Reserve, veteran or military retiree.',
+          'Our team reviewed proof of current or prior service in the U.S. Armed Forces: Active Duty, National Guard, Reserve, Veteran or Retiree.',
           'It does not confirm skills, licenses, criminal history or character of service.'
         ),
         badgeBlock(

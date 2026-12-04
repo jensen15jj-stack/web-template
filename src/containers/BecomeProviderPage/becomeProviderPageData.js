@@ -58,7 +58,7 @@ export const becomeProviderPageData = {
           'credential',
           'shield',
           'Your service is your credential',
-          'Every provider is verified as active duty, National Guard, Reserve, a veteran or a military retiree. Your branch and status show on your profile, like "Army National Guard" or "Air Force Retired," so neighbors know they are hiring from a community built on service.'
+          'Every provider is verified as Active Duty, National Guard, Reserve, Veteran or Retiree. Your branch and status show on your profile, like "Army National Guard" or "Air Force Retired," so neighbors know they are hiring from a community built on service.'
         ),
         card(
           'yours',
@@ -107,8 +107,8 @@ export const becomeProviderPageData = {
         card(
           'activeduty',
           'shield',
-          'Serving on active duty or on orders?',
-          'Most active-duty members, and Guard and Reserve members while on orders, need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services. Drilling Guard and Reserve members should follow their unit\'s rules on civilian work.'
+          'Serving on Active Duty or on orders?',
+          'Most Active Duty members, and National Guard and Reserve members while on orders, need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services. Drilling National Guard and Reserve members should follow their unit\'s rules on civilian work.'
         ),
         card(
           'own-business',

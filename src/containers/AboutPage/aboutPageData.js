@@ -29,7 +29,7 @@ export const aboutPageData = {
       eyebrowText: 'About us',
       titleText: 'Who we are',
       descriptionText:
-        'American Neighbor is an online marketplace that connects military members — active duty, National Guard, Reserve, veterans and retirees — with neighbors who need help with everyday tasks, skilled trades, and professional services.',
+        'American Neighbor is an online marketplace that connects military members — Active Duty, National Guard, Reserve, Veterans and Retirees — with neighbors who need help with everyday tasks, skilled trades, and professional services.',
     },
     {
       sectionType: 'iconCards',
@@ -47,13 +47,13 @@ export const aboutPageData = {
           'tribute',
           'medal',
           'A tribute to those who serve',
-          'We are dedicated to the active-duty, National Guard and Reserve members, veterans and military retirees who bring discipline, experience, and integrity to everyday work.'
+          'We are dedicated to the Active Duty, National Guard and Reserve members, Veterans and Retirees who bring discipline, experience, and integrity to everyday work.'
         ),
         card(
           'community',
           'home',
           'A two-sided community',
-          'Neighbors who need trusted help on one side; service members, Guardsmen, Reservists, veterans and retirees providing for their own on the other. We connect the two — starting around installations, then anywhere in the country.'
+          'Neighbors who need trusted help on one side; Active Duty, National Guard, Reserve, Veterans and Retirees providing for their own on the other. We connect the two — starting around installations, then anywhere in the country.'
         ),
       ],
     },

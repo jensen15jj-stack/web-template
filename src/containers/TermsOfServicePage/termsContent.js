@@ -30,7 +30,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 ## 4. Provider verification and responsibilities
 
-**Who can be a Provider.** At launch, Providers must be current or former members of the U.S. Armed Forces: active duty, Reserve, National Guard or veterans. We may expand eligibility later.
+**Who can be a Provider.** At launch, Providers must be current or former members of the U.S. Armed Forces: active duty, National Guard, Reserve, veterans or military retirees. We may expand eligibility later.
 
 **How we verify.** We currently verify military service visually, by reviewing proof you show us. We do not keep copies of the documents you show us. We may later use a third-party verification service. We may decline or remove any Provider at our discretion. Verification confirms military affiliation only. It is not a background check, skills check or guarantee of work quality.
 
@@ -41,9 +41,9 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Your own taxes, tools, materials, safety and helpers.
 - Describing your services, pricing and availability accurately.
 - Showing up as booked and doing the work in a safe, professional way.
-- Keeping your branch and service status current. Update it if it changes, for example from active duty to veteran.
+- Keeping your branch and service status current. Update it if it changes, for example from active duty to veteran, or from Reserve to retired.
 
-**Military conduct.** Active-duty and Reserve Providers are responsible for following any off-duty employment rules that apply to them. American Neighbor does not represent or speak for the Department of War or any service branch.
+**Military conduct.** Active-duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them. American Neighbor does not represent or speak for the Department of War or any service branch.
 
 ## 5. Bookings, pricing and payments
 

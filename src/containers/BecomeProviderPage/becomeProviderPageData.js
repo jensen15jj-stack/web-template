@@ -22,7 +22,7 @@ export const becomeProviderPageData = {
     pageDescription: {
       fieldType: 'metaDescription',
       content:
-        'Turn your skills into a business. List your services on American Neighbor and earn a sustainable income.',
+        'Turn your skills into a business. List your services on American Neighbor, set your own prices and hours, and get paid through the platform.',
     },
   },
   sections: [
@@ -36,7 +36,7 @@ export const becomeProviderPageData = {
       eyebrowText: 'For service members and veterans',
       titleText: 'Build a business, not just a skill',
       descriptionText:
-        'Turn your skills into a business and earn a sustainable income as an American Neighbor. List your services, set your own prices and hours, and get paid through the platform.',
+        'Turn your skills into a business as an American Neighbor. List your services, set your own prices and hours, and get paid through the platform.',
       ctaHref: '/signup',
       ctaLabel: 'Start your application',
       secondaryHref: '/trust-and-safety',
@@ -52,13 +52,13 @@ export const becomeProviderPageData = {
           'earn',
           'briefcase',
           'Earn on your schedule',
-          'Pick up work that fits around your duty hours and family time, and turn your skills into real income for the ones you provide for.'
+          'Choose jobs that fit around your duty hours and family time. You decide when you work and what you charge.'
         ),
         card(
           'credential',
           'shield',
           'Your service is your credential',
-          "You've already been vetted, trusted, and proven under pressure. That background sets you apart the moment a neighbor sees your profile."
+          'Every provider is verified as active duty or a veteran, and your branch and status show on your profile. Neighbors know they are hiring from a community built on service.'
         ),
         card(
           'yours',
@@ -95,7 +95,7 @@ export const becomeProviderPageData = {
         step(
           'earn',
           'Earn and grow',
-          'Start earning income and grow a business that is yours, backed by a community that values service.'
+          'Get paid for completed jobs, collect reviews, and grow a business that is yours.'
         ),
       ],
     },
@@ -110,6 +110,12 @@ export const becomeProviderPageData = {
           'Serving on active duty?',
           'Most service members need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services.'
         ),
+        card(
+          'own-business',
+          'briefcase',
+          'You run your own business',
+          'Providers are independent, not employees of American Neighbor. You are responsible for any license, permit, and insurance your work requires, and for your own taxes. Skilled Trades providers must list a valid North Carolina license number.'
+        ),
       ],
     },
     {
@@ -122,7 +128,7 @@ export const becomeProviderPageData = {
           'keep-rate',
           'briefcase',
           'Free to list. Keep your full rate.',
-          'There is no sign-up fee and no cut of your price. The customer pays a small service fee at checkout, so the rate you set is the rate you are paid.'
+          'There is no sign-up fee and no cut of your price. The customer pays a 12% service fee ($5 minimum) at checkout, so the rate you set is the rate you are paid.'
         ),
         card(
           'payments',

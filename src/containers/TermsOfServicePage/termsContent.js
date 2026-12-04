@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Terms of Service" Claude Doc. Update both together.
 
 const termsMarkdown = `
-Last updated: November 22, 2026
+Last updated: December 3, 2026
 
 ## 1. Agreement
 
@@ -26,7 +26,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Give accurate information and keep it current. This includes your branch and service status if you are a Provider.
 - Keep your login private. You are responsible for activity on your account.
 - One person, one account. Providers may also book services as Customers from the same account.
-- Tell us right away at americanneighbormail@gmail.com if you think your account was misused.
+- Tell us right away at hello@americanneighbor.us if you think your account was misused.
 
 ## 4. Provider verification and responsibilities
 
@@ -61,7 +61,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 ## 6. Cancellations and refunds
 
-**How to cancel.** To cancel a confirmed booking, contact American Neighbor through the platform or at americanneighbormail@gmail.com. American Neighbor processes cancellations. The time we receive your request, not the time it is processed, decides which rule below applies.
+**How to cancel.** To cancel a confirmed booking, contact American Neighbor through the platform or at hello@americanneighbor.us. American Neighbor processes cancellations. The time we receive your request, not the time it is processed, decides which rule below applies.
 
 **Customer cancellations.**
 
@@ -117,7 +117,7 @@ Some states do not allow certain limits on liability. In those states, these lim
 
 **Changes.** We may update these Terms. We will email active users about material changes at least 14 days before they take effect, and post the new date at the top. Bookings confirmed before a change stay under the Terms in place when they were made.
 
-**Contact.** AMERICAN NEIGHBOR LLC · americanneighbormail@gmail.com
+**Contact.** AMERICAN NEIGHBOR LLC · hello@americanneighbor.us
 `;
 
 // Page asset format used by PageBuilder / SectionBuilder.

@@ -93,7 +93,7 @@ export const trustPageData = {
         textBlock(
           'not-a-government-service',
           'Not a government service',
-          'American Neighbor is a private business with no connection to, or endorsement from, the Department of Defense, any military branch or installation, or the Department of Veterans Affairs. Military service describes our community. It is not a guarantee of skill, honesty or safety, so read reviews and use good judgment. In an emergency, call 911.'
+          'American Neighbor is a private business with no connection to, or endorsement from, the Department of War (Department of Defense), any military branch or installation, or the Department of Veterans Affairs. Military service describes our community. It is not a guarantee of skill, honesty or safety, so read reviews and use good judgment. In an emergency, call 911.'
         ),
       ],
     },

@@ -43,7 +43,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Showing up as booked and doing the work in a safe, professional way.
 - Keeping your branch and service status current. Update it if it changes, for example from active duty to veteran.
 
-**Military conduct.** Active-duty and Reserve Providers are responsible for following any off-duty employment rules that apply to them. American Neighbor does not represent or speak for the Department of Defense or any service branch.
+**Military conduct.** Active-duty and Reserve Providers are responsible for following any off-duty employment rules that apply to them. American Neighbor does not represent or speak for the Department of War (Department of Defense) or any service branch.
 
 ## 5. Bookings, pricing and payments
 

@@ -87,8 +87,8 @@ export const trustPageData = {
       blocks: [
         textBlock(
           'licensed-work',
-          'Licensed work',
-          'Some work needs a state license no matter who does it, such as electrical and plumbing. Providers are responsible for holding any license, permit and insurance their services require. Ask to see it before the job starts.'
+          'Licenses and insurance',
+          "Some work needs a state license no matter who does it, such as electrical and plumbing. Providers are responsible for holding any license, permit and insurance their services require. Ask to see it before the job starts. American Neighbor does not insure jobs booked on the platform, so if something is damaged, the provider's insurance and your own homeowner's or renter's insurance are the first places to turn."
         ),
         textBlock(
           'not-a-government-service',

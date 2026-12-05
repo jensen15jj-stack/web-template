@@ -454,6 +454,7 @@ export const AuthenticationPageComponent = props => {
                 />
               }
               sendVerificationEmailInProgress={sendVerificationEmailInProgress}
+              isProvider={user.attributes.profile?.publicData?.userType === 'provider'}
             />
           ) : null}
         </ResponsiveBackgroundImageContainer>

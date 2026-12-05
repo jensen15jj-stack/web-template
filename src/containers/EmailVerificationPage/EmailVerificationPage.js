@@ -8,6 +8,7 @@ import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { propTypes } from '../../util/types';
 import { parse } from '../../util/urlHelpers';
 import { ensureCurrentUser } from '../../util/data';
+import { hasPermissionToPostListings } from '../../util/userHelpers';
 import { verify } from '../../ducks/emailVerification.duck';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
 import {
@@ -83,6 +84,12 @@ export const EmailVerificationPageComponent = props => {
   // If the verify API call is successfull and the user has verified email
   // We can redirect user forward from email verification page.
   if (isVerified && user.attributes.emailVerified && user.attributes.pendingEmail == null) {
+    // New providers can't post until their military service is verified, so send them
+    // straight to the verification page instead of the homepage.
+    const isProvider = user.attributes.profile?.publicData?.userType === 'provider';
+    if (isProvider && !hasPermissionToPostListings(currentUser)) {
+      return <NamedRedirect name="CMSPage" params={{ pageId: 'get-verified' }} />;
+    }
     return <NamedRedirect name="LandingPage" />;
   }
 

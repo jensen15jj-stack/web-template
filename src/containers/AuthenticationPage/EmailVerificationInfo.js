@@ -13,6 +13,7 @@ const EmailVerificationInfo = props => {
     onResendVerificationEmail,
     resendErrorMessage,
     sendVerificationEmailInProgress,
+    isProvider,
   } = props;
 
   const resendEmailLink = (
@@ -42,6 +43,14 @@ const EmailVerificationInfo = props => {
       <p className={css.modalMessage}>
         <FormattedMessage id="AuthenticationPage.verifyEmailText" values={{ email }} />
       </p>
+      {isProvider ? (
+        <p className={css.modalMessage}>
+          <FormattedMessage id="AuthenticationPage.providerNextStep" />{' '}
+          <NamedLink className={css.providerNextStepLink} name="CMSPage" params={{ pageId: 'get-verified' }}>
+            <FormattedMessage id="AuthenticationPage.providerNextStepLink" />
+          </NamedLink>
+        </p>
+      ) : null}
       {resendErrorMessage}
 
       <div className={css.bottomWrapper}>

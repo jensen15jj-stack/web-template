@@ -254,3 +254,8 @@
 
 .confirmInfoText {
 }
+
+.providerNextStepLink {
+  font-weight: var(--fontWeightBold);
+  text-decoration: underline;
+}

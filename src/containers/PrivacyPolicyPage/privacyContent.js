@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Privacy Policy" Claude Doc. Update both together.
 
 const privacyMarkdown = `
-Last updated: December 3, 2026
+Last updated: December 6, 2026
 
 ## 1. Who we are
 
@@ -74,7 +74,7 @@ Depending on where you live, you may have more rights under state law. We will h
 
 **Changes.** We will post updates here with a new date, and notify active users of material changes.
 
-**Contact.** AMERICAN NEIGHBOR LLC · hello@americanneighbor.us
+**Contact.** AMERICAN NEIGHBOR LLC · 744 Belville Blvd, Naples, FL 34104 · hello@americanneighbor.us
 `;
 
 // Page asset format used by PageBuilder / SectionBuilder.

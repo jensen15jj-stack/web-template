@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Terms of Service" Claude Doc. Update both together.
 
 const termsMarkdown = `
-Last updated: December 3, 2026
+Last updated: December 6, 2026
 
 ## 1. Agreement
 
@@ -117,7 +117,7 @@ Some states do not allow certain limits on liability. In those states, these lim
 
 **Changes.** We may update these Terms. We will email active users about material changes at least 14 days before they take effect, and post the new date at the top. Bookings confirmed before a change stay under the Terms in place when they were made.
 
-**Contact.** AMERICAN NEIGHBOR LLC · hello@americanneighbor.us
+**Contact.** AMERICAN NEIGHBOR LLC · 744 Belville Blvd, Naples, FL 34104 · hello@americanneighbor.us
 `;
 
 // Page asset format used by PageBuilder / SectionBuilder.

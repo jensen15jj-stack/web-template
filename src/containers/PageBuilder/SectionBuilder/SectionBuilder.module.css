@@ -156,6 +156,17 @@
   }
 }
 
+/* Keep CTA button text white in every link state. Link.module.css (.link) sets
+   the navy marketplace color at the same specificity, and on some browsers its
+   rule loads last, leaving navy text on the navy button. */
+.ctaButton:link,
+.ctaButton:visited,
+.ctaButton:hover,
+.ctaButton:active,
+.ctaButton:focus {
+  color: white;
+}
+
 .defaultLink {
   display: inline;
   color: var(--marketplaceColor);

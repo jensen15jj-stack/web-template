@@ -421,6 +421,24 @@ export const speculateTransaction = (
   );
 };
 
+//////////////////////////
+// Save service address //
+//////////////////////////
+// The customer's full job address is saved to their own profile protectedData,
+// which other users can't read. The booking process reveals it to the provider
+// only when they accept (:action/reveal-customer-protected-data on transition/accept).
+export const saveServiceAddress = serviceAddress => (dispatch, getState, sdk) => {
+  if (!serviceAddress) {
+    return Promise.resolve(null);
+  }
+  return sdk.currentUser
+    .updateProfile({ protectedData: { serviceAddress } }, { expand: true })
+    .catch(e => {
+      log.error(e, 'save-service-address-failed');
+      throw e;
+    });
+};
+
 ///////////////////////////
 // Fetch Stripe Customer //
 ///////////////////////////

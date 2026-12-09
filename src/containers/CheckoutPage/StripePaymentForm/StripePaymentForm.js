@@ -34,6 +34,7 @@ import {
 } from '../../../components';
 
 import ShippingDetails from '../ShippingDetails/ShippingDetails';
+import ServiceAddress from '../ServiceAddress/ServiceAddress';
 
 import css from './StripePaymentForm.module.css';
 
@@ -384,6 +385,7 @@ const initialState = {
  * @param {boolean} props.hasHandledCardPayment - Whether the card payment has been handled
  * @param {Object} props.defaultPaymentMethod - The default payment method
  * @param {boolean} props.askShippingDetails - Whether to ask for shipping details
+ * @param {boolean} [props.askServiceAddress] - Whether to ask for the job's service address
  * @param {boolean} props.showPickUpLocation - Whether to show the pickup location
  * @param {boolean} props.showLocation - Whether to show the location address
  * @param {string} props.totalPrice - The total price
@@ -633,6 +635,7 @@ class StripePaymentForm extends Component {
       defaultPaymentMethod,
       listingLocation,
       askShippingDetails,
+      askServiceAddress,
       showLocation,
       showPickUpLocation,
       totalPrice,
@@ -764,6 +767,8 @@ class StripePaymentForm extends Component {
 
     return hasStripeKey ? (
       <Form className={classes} onSubmit={handleSubmit} enforcePagePreloadFor="OrderDetailsPage">
+        {askServiceAddress ? <ServiceAddress intl={intl} fieldId={formId} /> : null}
+
         <LocationOrShippingDetails
           askShippingDetails={askShippingDetails}
           showPickUpLocation={showPickUpLocation}

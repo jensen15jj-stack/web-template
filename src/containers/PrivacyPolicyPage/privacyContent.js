@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Privacy Policy" Claude Doc. Update both together.
 
 const privacyMarkdown = `
-Last updated: December 6, 2026
+Last updated: December 8, 2026
 
 ## 1. Who we are
 
@@ -17,6 +17,7 @@ We collect what you give us, what is created when you use the platform, and limi
 - **Account:** name, email, password, phone (optional), profile photo and bio. You provide these.
 - **Provider profile:** branch of service and service status (for example "Air Force Veteran" or "Army National Guard"), listings, prices, service area, availability and photos. You provide these.
 - **Bookings:** dates, times, services booked, prices, service fee, cancellations and reviews. These are created when you use the platform.
+- **Service address:** the address where a job takes place, which Customers enter at checkout. We save the most recent one to your account so you don't have to retype it.
 - **Payments:** card details, payout bank account and the identity details Stripe requires. You enter these directly with Stripe.
 - **Messages:** messages between users and with us.
 - **Technical:** IP address, browser and device type, pages viewed and login cookies. These come from your browser.
@@ -48,7 +49,7 @@ Providers must show proof of current or former military service before they can 
 
 We share information only as needed to run the platform:
 
-- **With other users.** Your public profile, listings, reviews and branch and service status are visible to visitors. After a booking, the Customer and Provider see what they need to complete the job, such as name, messages and the service address.
+- **With other users.** Your public profile, listings, reviews and branch and service status are visible to visitors. After a booking, the Customer and Provider see what they need to complete the job, such as name and messages. While a booking request is pending, the Provider sees only the town, state and ZIP code of the service address; the street address is shared with the Provider when they accept the booking.
 - **With service providers** who run the platform for us: Sharetribe (marketplace software and data hosting), Stripe (payments and payouts), our website host, map and email providers. They may use your information only to provide their services to us.
 - **For legal reasons.** To follow the law or a valid legal request, protect someone's safety, or enforce our Terms.
 - **If the business changes hands.** In a merger, sale or similar event, information may transfer to the new owner under this policy.

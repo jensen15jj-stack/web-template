@@ -45,6 +45,11 @@ import {
 import { getErrorMessages } from './ErrorMessages';
 
 import StripePaymentForm from './StripePaymentForm/StripePaymentForm';
+import {
+  getServiceAddressData,
+  getServiceAddressInitialValues,
+} from './ServiceAddress/ServiceAddress';
+import { saveServiceAddress } from './CheckoutPage.duck';
 import DetailsSideCard from './DetailsSideCard';
 import MobileListingImage from './MobileListingImage';
 import MobileOrderBreakdown from './MobileOrderBreakdown';
@@ -325,8 +330,14 @@ const handleSubmit = (values, process, props, stripe, submitting, setSubmitting)
   } = values;
   const { saveAfterOnetimePayment: saveAfterOnetimePaymentRaw } = formValues;
 
+  // Service address: town/state/ZIP goes on the booking now (provider sees it while deciding);
+  // the full street address is saved to the customer's profile and revealed on accept.
+  const serviceAddressData = getServiceAddressData(formValues);
+  const serviceAreaMaybe = serviceAddressData ? { serviceArea: serviceAddressData.serviceArea } : {};
+
   const transactionFieldsProtectedData = {
     ...pickTransactionFieldsData(formValues, 'protected', true, transactionFieldConfigs),
+    ...serviceAreaMaybe,
   };
 
   const saveAfterOnetimePayment =
@@ -428,7 +439,12 @@ const handleSubmit = (values, process, props, stripe, submitting, setSubmitting)
   };
 
   // There are multiple XHR calls that needs to be made against Stripe API and Sharetribe Marketplace API on checkout with payments
-  processCheckoutWithPayment(orderParams, requestPaymentParams)
+  const saveServiceAddressMaybe = serviceAddressData
+    ? dispatch(saveServiceAddress(serviceAddressData.serviceAddress))
+    : Promise.resolve(null);
+
+  saveServiceAddressMaybe
+    .then(() => processCheckoutWithPayment(orderParams, requestPaymentParams))
     .then(response => {
       setSubmitting(false);
 
@@ -699,7 +715,14 @@ export const CheckoutPageWithPayment = props => {
   // If your marketplace works mostly in one country you can use initial values to select country automatically
   // e.g. {country: 'FI'}
 
-  const initialValuesForStripePayment = { name: userName, recipientName: userName };
+  const askServiceAddress =
+    isBooking && !hasTransactionPassedPendingPayment(existingTransaction, process);
+  const savedServiceAddress = currentUser?.attributes?.profile?.protectedData?.serviceAddress;
+  const initialValuesForStripePayment = {
+    name: userName,
+    recipientName: userName,
+    ...(askServiceAddress ? getServiceAddressInitialValues(savedServiceAddress) : {}),
+  };
   const askShippingDetails =
     orderData?.deliveryMethod === 'shipping' &&
     !hasTransactionPassedPendingPayment(existingTransaction, process);
@@ -839,6 +862,7 @@ export const CheckoutPageWithPayment = props => {
                   return onStripeInitialized(stripe, process, props);
                 }}
                 askShippingDetails={askShippingDetails}
+                askServiceAddress={askServiceAddress}
                 showPickUpLocation={showPickUpLocation}
                 showLocation={showLocation}
                 listingLocation={listingLocation}

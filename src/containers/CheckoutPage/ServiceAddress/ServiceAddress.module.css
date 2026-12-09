@@ -1,0 +1,64 @@
+@import '../../../styles/customMediaQueries.css';
+
+.root {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 48px;
+}
+
+.heading {
+  composes: p from global;
+  font-weight: var(--fontWeightBold);
+  margin: 0 0 6px 0;
+  padding-top: 4px;
+  padding-bottom: 2px;
+
+  @media (--viewportMedium) {
+    margin: 0 0 8px 0;
+    padding-top: 5px;
+    padding-bottom: 3px;
+  }
+}
+
+.info {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colorGrey700);
+}
+
+.formRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 12px;
+  width: 100%;
+  flex-wrap: wrap;
+
+  @media (--viewportSmall) {
+    flex-wrap: nowrap;
+  }
+}
+
+.field {
+  width: 100%;
+  margin-top: 24px;
+
+  @media (--viewportSmall) {
+    flex: 2 1 0;
+  }
+}
+
+.fieldShort {
+  width: calc(50% - 6px);
+  margin-top: 24px;
+
+  @media (--viewportSmall) {
+    width: auto;
+    flex: 1 1 0;
+  }
+}
+
+.fieldFullWidth {
+  width: 100%;
+  margin-top: 24px;
+}

@@ -45,14 +45,18 @@
    :actor :actor.role/provider,
    :actions
    [{:name :action/accept-booking}
-    {:name :action/stripe-capture-payment-intent}],
+    {:name :action/stripe-capture-payment-intent}
+    {:name :action/reveal-customer-protected-data,
+     :config {:key-mapping {:serviceAddress :serviceAddress}}}],
    :from :state/preauthorized,
    :to :state/accepted}
   {:name :transition/operator-accept,
    :actor :actor.role/operator,
    :actions
    [{:name :action/accept-booking}
-    {:name :action/stripe-capture-payment-intent}],
+    {:name :action/stripe-capture-payment-intent}
+    {:name :action/reveal-customer-protected-data,
+     :config {:key-mapping {:serviceAddress :serviceAddress}}}],
    :from :state/preauthorized,
    :to :state/accepted}
   {:name :transition/decline,

@@ -14,6 +14,70 @@
   }
 }
 
+.service {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px 0;
+  padding: 0 0 18px 0;
+  border-bottom: 1px solid var(--anLine);
+}
+
+.serviceIcon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--anRadiusPill);
+  background-color: var(--anNavy);
+  color: var(--anGold);
+}
+
+.serviceBody {
+  min-width: 0;
+}
+
+.serviceLabel {
+  margin: 0 0 6px 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anGoldDark);
+}
+
+.serviceTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceTagPrimary,
+.serviceTag {
+  padding: 5px 12px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+  border-radius: var(--anRadiusPill);
+}
+
+.serviceTagPrimary {
+  color: var(--colorWhite);
+  background-color: var(--anNavy);
+}
+
+.serviceTag {
+  color: var(--anNavy);
+  background-color: var(--anNavySubtle);
+}
+
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;

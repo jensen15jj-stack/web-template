@@ -4,6 +4,7 @@ import { useConfiguration } from '../../context/configurationContext';
 import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { formatMoney } from '../../util/currency';
 import { richText } from '../../util/richText';
+import { getServiceParts } from '../../util/serviceMember';
 import {
   WHAT_I_CAN_DO_KEY,
   getCategoryNames,
@@ -39,7 +40,8 @@ const ProviderHighlights = props => {
   const config = useConfiguration();
   const intl = useIntl();
   const { user, publicData = {}, listings = [], reviewsOfProvider = [] } = props;
-  const isProvider = listings.length > 0 || !!publicData[WHAT_I_CAN_DO_KEY];
+  const { branch, status } = getServiceParts(user, config);
+  const isProvider = listings.length > 0 || !!publicData[WHAT_I_CAN_DO_KEY] || !!branch;
   const completedJobs = useCompletedJobs(isProvider ? user?.id?.uuid : null);
   if (!isProvider) {
     return null;
@@ -67,6 +69,25 @@ const ProviderHighlights = props => {
 
   return (
     <section className={css.root}>
+      {branch || status ? (
+        <div className={css.service}>
+          <span className={css.serviceIcon} aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm0 5.2 1.4 2.9 3.2.4-2.3 2.2.6 3.2L12 14.4l-2.9 1.5.6-3.2-2.3-2.2 3.2-.4L12 7.2z" />
+            </svg>
+          </span>
+          <div className={css.serviceBody}>
+            <p className={css.serviceLabel}>
+              <FormattedMessage id="ProviderHighlights.service" />
+            </p>
+            <ul className={css.serviceTags}>
+              {branch ? <li className={css.serviceTagPrimary}>{branch}</li> : null}
+              {status ? <li className={css.serviceTag}>{status}</li> : null}
+            </ul>
+          </div>
+        </div>
+      ) : null}
+
       <div className={css.stats}>
         <div className={css.stat}>
           <span className={css.statValue}>

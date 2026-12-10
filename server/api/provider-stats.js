@@ -14,8 +14,7 @@
  * Only the number is returned; no transaction details leave the server.
  */
 
-const AUTH_URL = 'https://flex-api.sharetribe.com/v1/auth/token';
-const INTEG_URL = 'https://flex-integ-api.sharetribe.com/v1/integration_api';
+const integrationApi = require('../api-util/integrationApi');
 
 // Completed states in default-booking (delivered, reviewed*) and default-negotiation (completed, reviewed*).
 const COMPLETED_STATES = [
@@ -28,66 +27,26 @@ const COMPLETED_STATES = [
 
 const CACHE_MS = 10 * 60 * 1000;
 const cache = new Map(); // userId -> { value, expires }
-let token = null; // { accessToken, expires }
-
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const getToken = async (clientId, clientSecret) => {
-  if (token && token.expires > Date.now() + 60 * 1000) {
-    return token.accessToken;
-  }
-  const res = await fetch(AUTH_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: clientId,
-      client_secret: clientSecret,
-      grant_type: 'client_credentials',
-      scope: 'integ',
-    }).toString(),
-  });
-  if (!res.ok) {
-    throw new Error(`Integration API auth failed: ${res.status}`);
-  }
-  const data = await res.json();
-  token = {
-    accessToken: data.access_token,
-    expires: Date.now() + (data.expires_in || 3600) * 1000,
-  };
-  return token.accessToken;
-};
-
-const countCompletedJobs = async (userId, clientId, clientSecret) => {
-  const accessToken = await getToken(clientId, clientSecret);
-  const params = new URLSearchParams({
+const countCompletedJobs = async userId => {
+  const data = await integrationApi.get('/transactions/query', {
     providerId: userId,
     states: COMPLETED_STATES.join(','),
     perPage: '1',
   });
-  const res = await fetch(`${INTEG_URL}/transactions/query?${params.toString()}`, {
-    headers: { Authorization: `Bearer ${accessToken}`, Accept: 'application/json' },
-  });
-  if (res.status === 401) {
-    token = null;
-  }
-  if (!res.ok) {
-    throw new Error(`Integration API query failed: ${res.status}`);
-  }
-  const data = await res.json();
   return data?.meta?.totalItems ?? 0;
 };
 
 module.exports = async (req, res) => {
   const { userId } = req.params;
-  const clientId = process.env.SHARETRIBE_INTEGRATION_CLIENT_ID;
-  const clientSecret = process.env.SHARETRIBE_INTEGRATION_CLIENT_SECRET;
 
   res.set('Cache-Control', 'public, max-age=300');
 
   if (!UUID_RE.test(userId || '')) {
     return res.status(400).json({ completedJobs: null });
   }
-  if (!clientId || !clientSecret) {
+  if (!integrationApi.isConfigured()) {
     return res.status(200).json({ completedJobs: null });
   }
 
@@ -97,7 +56,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const value = await countCompletedJobs(userId, clientId, clientSecret);
+    const value = await countCompletedJobs(userId);
     cache.set(userId, { value, expires: Date.now() + CACHE_MS });
     return res.status(200).json({ completedJobs: value });
   } catch (e) {

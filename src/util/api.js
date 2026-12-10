@@ -160,3 +160,19 @@ export const fetchProviderStats = userId => {
     headers: { Accept: 'application/json' },
   });
 };
+
+// American Neighbor operator tool: late cancellation keeping the service fee.
+// See server/api/admin-late-cancel.js.
+export const lateCancelPreview = txId => {
+  return request(`/api/admin/late-cancel/${encodeURIComponent(txId)}`, {
+    method: methods.GET,
+    headers: { Accept: 'application/json' },
+  });
+};
+
+export const lateCancelExecute = txId => {
+  return request(`/api/admin/late-cancel/${encodeURIComponent(txId)}`, {
+    method: methods.POST,
+    headers: { Accept: 'application/json' },
+  });
+};

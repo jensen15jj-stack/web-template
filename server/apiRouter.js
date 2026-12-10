@@ -17,6 +17,7 @@ const initiatePrivileged = require('./api/initiate-privileged');
 const transitionPrivileged = require('./api/transition-privileged');
 const deleteAccount = require('./api/delete-account');
 const providerStats = require('./api/provider-stats');
+const adminLateCancel = require('./api/admin-late-cancel');
 
 const createUserWithIdp = require('./api/auth/createUserWithIdp');
 
@@ -58,6 +59,8 @@ router.post('/initiate-privileged', initiatePrivileged);
 router.post('/transition-privileged', transitionPrivileged);
 router.post('/delete-account', deleteAccount);
 router.get('/provider-stats/:userId', providerStats);
+router.get('/admin/late-cancel/:txId', adminLateCancel);
+router.post('/admin/late-cancel/:txId', adminLateCancel);
 
 // Create user with identity provider (e.g. Facebook or Google)
 // This endpoint is called to create a new user after user has confirmed

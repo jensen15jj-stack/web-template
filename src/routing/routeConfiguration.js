@@ -43,6 +43,7 @@ const FindProviderPage = loadable(() => import(/* webpackChunkName: "FindProvide
 const BecomeProviderPage = loadable(() => import(/* webpackChunkName: "BecomeProviderPage" */ '../containers/BecomeProviderPage/BecomeProviderPage'));
 const TermsOfServicePage = loadable(() => import(/* webpackChunkName: "TermsOfServicePage" */ '../containers/TermsOfServicePage/TermsOfServicePage'));
 const TransactionPage = loadable(() => import(/* webpackChunkName: "TransactionPage" */ '../containers/TransactionPage/TransactionPage'));
+const AdminLateCancelPage = loadable(() => import(/* webpackChunkName: "AdminLateCancelPage" */ '../containers/AdminLateCancelPage/AdminLateCancelPage'));
 const NoAccessPage = loadable(() => import(/* webpackChunkName: "NoAccessPage" */ '../containers/NoAccessPage/NoAccessPage'));
 
 // Styleguide helps you to review current components and develop new ones
@@ -98,6 +99,13 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       path: '/p/findaprovider',
       name: 'FindProviderPage',
       component: FindProviderPage,
+    },
+    {
+      path: '/admin/late-cancel',
+      name: 'AdminLateCancelPage',
+      auth: true,
+      authPage: 'LoginPage',
+      component: AdminLateCancelPage,
     },
     {
       path: '/p/becomeaprovider',

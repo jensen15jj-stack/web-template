@@ -49,6 +49,8 @@ export const transitions = {
 
   // Admin can also cancel the transition.
   CANCEL: 'transition/cancel',
+  // American Neighbor: late cancellation; service fee kept, rest refunded by server/api/admin-late-cancel.js
+  OPERATOR_CANCEL_LATE: 'transition/operator-cancel-late',
 
   // The backend will mark the transaction completed.
   COMPLETE: 'transition/complete',
@@ -146,6 +148,7 @@ export const graph = {
     [states.ACCEPTED]: {
       on: {
         [transitions.CANCEL]: states.CANCELED,
+        [transitions.OPERATOR_CANCEL_LATE]: states.CANCELED,
         [transitions.COMPLETE]: states.DELIVERED,
         [transitions.OPERATOR_COMPLETE]: states.DELIVERED,
       },
@@ -184,6 +187,7 @@ export const isRelevantPastTransition = transition => {
     transitions.ACCEPT,
     transitions.OPERATOR_ACCEPT,
     transitions.CANCEL,
+    transitions.OPERATOR_CANCEL_LATE,
     transitions.COMPLETE,
     transitions.OPERATOR_COMPLETE,
     transitions.CONFIRM_PAYMENT,

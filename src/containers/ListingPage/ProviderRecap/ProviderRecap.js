@@ -5,6 +5,7 @@ import { useConfiguration } from '../../../context/configurationContext';
 import { FormattedMessage } from '../../../util/reactIntl';
 import { getServiceLine } from '../../../util/serviceMember';
 import { userDisplayNameAsString } from '../../../util/data';
+import { useCompletedJobs } from '../../../util/providerProfile';
 
 import { AvatarMedium, NamedLink, ReviewRating } from '../../../components';
 
@@ -37,6 +38,7 @@ const truncate = text => {
 const ProviderRecap = props => {
   const config = useConfiguration();
   const { className, author, reviews = [], listingLinkParams, listingRouteName } = props;
+  const completedJobs = useCompletedJobs(author?.id?.uuid);
   if (!author?.id) {
     return null;
   }
@@ -67,6 +69,14 @@ const ProviderRecap = props => {
           </p>
           <p className={css.name}>{name}</p>
           {serviceLine ? <p className={css.serviceLine}>{serviceLine}</p> : null}
+          {typeof completedJobs === 'number' && completedJobs > 0 ? (
+            <p className={css.jobs}>
+              <FormattedMessage
+                id="ProviderRecap.jobsCompleted"
+                values={{ count: completedJobs }}
+              />
+            </p>
+          ) : null}
         </div>
       </div>
 

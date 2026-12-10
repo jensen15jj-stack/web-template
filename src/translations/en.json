@@ -1655,5 +1655,19 @@
   "ProviderRecap.rating": "{average} · {count, plural, one {# review} other {# reviews}}",
   "ProviderRecap.noReviews": "New provider. No reviews yet.",
   "ProviderRecap.seeAllReviews": "See all {count, plural, one {# review} other {# reviews}}",
-  "ProviderRecap.viewProfile": "View full profile"
+  "ProviderRecap.viewProfile": "View full profile",
+  "ProviderRecap.jobsCompleted": "{count, plural, one {# job completed} other {# jobs completed}} on American Neighbor",
+  "ProviderHighlights.jobsCompleted": "{count, plural, one {Job completed} other {Jobs completed}}",
+  "ProviderHighlights.reviews": "{count, plural, =0 {No reviews yet} one {# review} other {# reviews}}",
+  "ProviderHighlights.whatICanDo": "What I can do",
+  "ProviderHighlights.typicalPrices": "Typical prices",
+  "ProviderHighlights.unit.hour": "per hour",
+  "ProviderHighlights.unit.fixed": "flat rate",
+  "ProviderHighlights.unit.day": "per day",
+  "ProviderHighlights.unit.night": "per night",
+  "ProviderHighlights.unit.other": "per job",
+  "ProviderHighlights.quoteValue": "Custom quote",
+  "ProviderHighlights.quoteUnit": "for larger jobs",
+  "ProviderHighlights.priceNote": "Prices include the service fee. The final price depends on the job.",
+  "ProviderHighlights.services": "Services offered"
 }

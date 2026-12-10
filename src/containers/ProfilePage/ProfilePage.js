@@ -50,6 +50,8 @@ import TopbarContainer from '../../containers/TopbarContainer/TopbarContainer';
 import FooterContainer from '../../containers/FooterContainer/FooterContainer';
 import NotFoundPage from '../../containers/NotFoundPage/NotFoundPage';
 
+import ProviderHighlights from './ProviderHighlights';
+import { WHAT_I_CAN_DO_KEY } from '../../util/providerProfile';
 import css from './ProfilePage.module.css';
 
 const MAX_MOBILE_SCREEN_WIDTH = 768;
@@ -186,9 +188,11 @@ export const DesktopReviews = props => {
 export const CustomUserFields = props => {
   const { publicData, metadata, userFieldConfig, intl } = props;
 
+  // "What I can do" is shown in ProviderHighlights instead of the generic details list.
   const shouldPickUserField = fieldConfig =>
     ['public', 'metadata'].includes(fieldConfig?.scope) &&
-    fieldConfig?.showConfig?.displayInProfile !== false;
+    fieldConfig?.showConfig?.displayInProfile !== false &&
+    fieldConfig?.key !== WHAT_I_CAN_DO_KEY;
   const propsForCustomFields =
     pickCustomFieldProps(
       { publicData, metadata },
@@ -208,7 +212,7 @@ export const CustomUserFields = props => {
     const metadataValue = getFieldValue(metadata, key);
     const value = publicDataValue !== null ? publicDataValue : metadataValue;
 
-    if (displayInProfile && isTargetUserType && value !== null) {
+    if (displayInProfile && isTargetUserType && value !== null && key !== WHAT_I_CAN_DO_KEY) {
       const detailValue = getDetailCustomFieldValue(
         enumOptions,
         value,
@@ -261,6 +265,7 @@ export const MainContent = props => {
     intl,
     hideReviews,
     userTypeRoles,
+    user,
   } = props;
 
   const hasListings = listings.length > 0;
@@ -294,6 +299,15 @@ export const MainContent = props => {
         <FormattedMessage id="ProfilePage.desktopHeading" values={{ name: displayName }} />
       </H2>
       {hasBio ? <p className={css.bio}>{bioWithLinks}</p> : null}
+
+      {displayName ? (
+        <ProviderHighlights
+          user={user}
+          publicData={publicData}
+          listings={listings}
+          reviewsOfProvider={reviews.filter(r => r.attributes.type === REVIEW_TYPE_OF_PROVIDER)}
+        />
+      ) : null}
 
       {displayName ? (
         <CustomUserFields
@@ -487,6 +501,7 @@ export const ProfilePageComponent = props => {
           intl={intl}
           userTypeRoles={userTypeRoles}
           {...rest}
+          user={profileUser}
         />
       </LayoutSideNavigation>
     </Page>

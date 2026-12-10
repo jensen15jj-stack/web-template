@@ -1,0 +1,159 @@
+import React from 'react';
+
+import { useConfiguration } from '../../context/configurationContext';
+import { FormattedMessage, useIntl } from '../../util/reactIntl';
+import { formatMoney } from '../../util/currency';
+import { richText } from '../../util/richText';
+import {
+  WHAT_I_CAN_DO_KEY,
+  getCategoryNames,
+  getPriceRanges,
+  useCompletedJobs,
+} from '../../util/providerProfile';
+
+import { ReviewRating } from '../../components';
+
+import css from './ProviderHighlights.module.css';
+
+const UNIT_LABEL_IDS = {
+  hour: 'ProviderHighlights.unit.hour',
+  fixed: 'ProviderHighlights.unit.fixed',
+  day: 'ProviderHighlights.unit.day',
+  night: 'ProviderHighlights.unit.night',
+  other: 'ProviderHighlights.unit.other',
+};
+
+/**
+ * Provider highlights at the top of a provider's profile: completed jobs, rating, what they can
+ * do, typical prices and the categories they offer.
+ *
+ * @component
+ * @param {Object} props
+ * @param {Object} props.user profile user entity
+ * @param {Object} props.publicData user's public data
+ * @param {Array} props.listings user's listings
+ * @param {Array} props.reviewsOfProvider reviews from customers
+ * @returns {JSX.Element|null}
+ */
+const ProviderHighlights = props => {
+  const config = useConfiguration();
+  const intl = useIntl();
+  const { user, publicData = {}, listings = [], reviewsOfProvider = [] } = props;
+  const isProvider = listings.length > 0 || !!publicData[WHAT_I_CAN_DO_KEY];
+  const completedJobs = useCompletedJobs(isProvider ? user?.id?.uuid : null);
+  if (!isProvider) {
+    return null;
+  }
+
+  const ratings = reviewsOfProvider
+    .map(r => r?.attributes?.rating)
+    .filter(r => typeof r === 'number');
+  const average = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
+
+  const whatICanDo = publicData[WHAT_I_CAN_DO_KEY];
+  const { ranges, hasQuotes } = getPriceRanges(listings, config.commission);
+  const categories = config.categoryConfiguration?.categories || [];
+  const categoryNames = [
+    ...new Set(
+      listings.map(l => getCategoryNames(l?.attributes?.publicData, categories)[0]).filter(Boolean)
+    ),
+  ];
+
+  const formatRange = ({ min, max }) => {
+    const a = formatMoney(intl, min);
+    const b = formatMoney(intl, max);
+    return min.amount === max.amount ? a : `${a} – ${b}`;
+  };
+
+  return (
+    <section className={css.root}>
+      <div className={css.stats}>
+        <div className={css.stat}>
+          <span className={css.statValue}>
+            {typeof completedJobs === 'number' ? completedJobs : '–'}
+          </span>
+          <span className={css.statLabel}>
+            <FormattedMessage
+              id="ProviderHighlights.jobsCompleted"
+              values={{ count: typeof completedJobs === 'number' ? completedJobs : 0 }}
+            />
+          </span>
+        </div>
+        <div className={css.stat}>
+          <span className={css.statValue}>
+            {average ? average.toFixed(1) : '–'}
+            {average ? (
+              <ReviewRating
+                className={css.stars}
+                reviewStarClassName={css.star}
+                rating={Math.round(average)}
+              />
+            ) : null}
+          </span>
+          <span className={css.statLabel}>
+            <FormattedMessage id="ProviderHighlights.reviews" values={{ count: ratings.length }} />
+          </span>
+        </div>
+      </div>
+
+      {whatICanDo ? (
+        <div className={css.block}>
+          <h2 className={css.blockTitle}>
+            <FormattedMessage id="ProviderHighlights.whatICanDo" />
+          </h2>
+          <p className={css.whatICanDo}>
+            {richText(whatICanDo, { linkify: true, longWordMinLength: 20 })}
+          </p>
+        </div>
+      ) : null}
+
+      {ranges.length > 0 || hasQuotes ? (
+        <div className={css.block}>
+          <h2 className={css.blockTitle}>
+            <FormattedMessage id="ProviderHighlights.typicalPrices" />
+          </h2>
+          <ul className={css.prices}>
+            {ranges.map(r => (
+              <li key={r.unitType} className={css.priceRow}>
+                <span className={css.priceValue}>{formatRange(r)}</span>
+                <span className={css.priceUnit}>
+                  <FormattedMessage id={UNIT_LABEL_IDS[r.unitType] || UNIT_LABEL_IDS.other} />
+                </span>
+              </li>
+            ))}
+            {hasQuotes ? (
+              <li className={css.priceRow}>
+                <span className={css.priceValue}>
+                  <FormattedMessage id="ProviderHighlights.quoteValue" />
+                </span>
+                <span className={css.priceUnit}>
+                  <FormattedMessage id="ProviderHighlights.quoteUnit" />
+                </span>
+              </li>
+            ) : null}
+          </ul>
+          <p className={css.priceNote}>
+            <FormattedMessage id="ProviderHighlights.priceNote" />
+          </p>
+        </div>
+      ) : null}
+
+      {categoryNames.length > 0 ? (
+        <div className={css.block}>
+          <h2 className={css.blockTitle}>
+            <FormattedMessage id="ProviderHighlights.services" />
+          </h2>
+          <ul className={css.chips}>
+            {categoryNames.map(name => (
+              <li key={name} className={css.chip}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </section>
+  );
+};
+
+export default ProviderHighlights;

@@ -186,7 +186,8 @@ describe('ProfilePage', () => {
     expect(screen.getByText('Awesome!')).toBeInTheDocument();
     expect(screen.getByText('reviewerA display name')).toBeInTheDocument();
     expect(screen.getByText('March 2024')).toBeInTheDocument();
-    expect(screen.getAllByTitle('3/5')).toHaveLength(2);
+    // Mobile + desktop review lists, plus the average rating in ProviderHighlights.
+    expect(screen.getAllByTitle('3/5')).toHaveLength(3);
   });
 });
 

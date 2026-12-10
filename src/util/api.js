@@ -151,3 +151,12 @@ export const createUserWithIdp = body => {
 export const deleteUserAccount = body => {
   return post('/api/delete-account', body);
 };
+
+// American Neighbor: number of completed jobs for a provider ({ completedJobs: number|null }).
+// See server/api/provider-stats.js.
+export const fetchProviderStats = userId => {
+  return request(`/api/provider-stats/${encodeURIComponent(userId)}`, {
+    method: methods.GET,
+    headers: { Accept: 'application/json' },
+  });
+};

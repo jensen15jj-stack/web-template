@@ -1669,5 +1669,6 @@
   "ProviderHighlights.quoteValue": "Custom quote",
   "ProviderHighlights.quoteUnit": "for larger jobs",
   "ProviderHighlights.priceNote": "Prices include the service fee. The final price depends on the job.",
-  "ProviderHighlights.services": "Services offered"
+  "ProviderHighlights.services": "Services offered",
+  "ProviderHighlights.service": "Military service"
 }

@@ -38,3 +38,22 @@ export const getServiceLine = (user, config) => {
   const parts = [branch, status].filter(Boolean);
   return parts.length > 0 ? parts.join(' ') : null;
 };
+
+/**
+ * Branch and status labels separately, e.g. { branch: 'Air Force', status: 'Active Duty' }.
+ * @param {Object} user API entity
+ * @param {Object} config app config
+ * @returns {{ branch: string|null, status: string|null }}
+ */
+export const getServiceParts = (user, config) => {
+  const publicData = user?.attributes?.profile?.publicData || {};
+  const userFields = config?.user?.userFields || [];
+  return {
+    branch: getOptionLabel(userFields, BRANCH_FIELD_KEY, publicData[BRANCH_FIELD_KEY]),
+    status: getOptionLabel(
+      userFields,
+      SERVICE_STATUS_FIELD_KEY,
+      publicData[SERVICE_STATUS_FIELD_KEY]
+    ),
+  };
+};

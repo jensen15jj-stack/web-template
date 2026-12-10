@@ -52,6 +52,7 @@ import NotFoundPage from '../../containers/NotFoundPage/NotFoundPage';
 
 import ProviderHighlights from './ProviderHighlights';
 import { WHAT_I_CAN_DO_KEY } from '../../util/providerProfile';
+import { BRANCH_FIELD_KEY, SERVICE_STATUS_FIELD_KEY } from '../../util/serviceMember';
 import css from './ProfilePage.module.css';
 
 const MAX_MOBILE_SCREEN_WIDTH = 768;
@@ -188,11 +189,12 @@ export const DesktopReviews = props => {
 export const CustomUserFields = props => {
   const { publicData, metadata, userFieldConfig, intl } = props;
 
-  // "What I can do" is shown in ProviderHighlights instead of the generic details list.
+  // "What I can do", branch and service status are shown in ProviderHighlights instead.
+  const HIGHLIGHT_KEYS = [WHAT_I_CAN_DO_KEY, BRANCH_FIELD_KEY, SERVICE_STATUS_FIELD_KEY];
   const shouldPickUserField = fieldConfig =>
     ['public', 'metadata'].includes(fieldConfig?.scope) &&
     fieldConfig?.showConfig?.displayInProfile !== false &&
-    fieldConfig?.key !== WHAT_I_CAN_DO_KEY;
+    !HIGHLIGHT_KEYS.includes(fieldConfig?.key);
   const propsForCustomFields =
     pickCustomFieldProps(
       { publicData, metadata },
@@ -212,7 +214,7 @@ export const CustomUserFields = props => {
     const metadataValue = getFieldValue(metadata, key);
     const value = publicDataValue !== null ? publicDataValue : metadataValue;
 
-    if (displayInProfile && isTargetUserType && value !== null && key !== WHAT_I_CAN_DO_KEY) {
+    if (displayInProfile && isTargetUserType && value !== null && !HIGHLIGHT_KEYS.includes(key)) {
       const detailValue = getDetailCustomFieldValue(
         enumOptions,
         value,

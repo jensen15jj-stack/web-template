@@ -428,8 +428,7 @@
 
 /* Passed-in props for FeedSection subcomponent */
 .bookingLocationContainer,
-.deliveryInfoContainer,
-.inquiryMessageContainer {
+.deliveryInfoContainer {
   margin: 24px 24px 0 24px;
 
   @media (--viewportMedium) {
@@ -695,4 +694,20 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--anGoldDark);
+}
+
+/* First message of an inquiry, shown like the chat card */
+.inquiryMessageContainer {
+  margin: 24px 24px 0 24px;
+  padding: 20px 16px;
+  background-color: var(--anBackground);
+  border: 1px solid var(--anLine);
+  border-radius: var(--anRadiusCard);
+
+  @media (--viewportMedium) {
+    padding: 24px;
+  }
+  @media (--viewportLarge) {
+    margin: 24px 0 0 0;
+  }
 }

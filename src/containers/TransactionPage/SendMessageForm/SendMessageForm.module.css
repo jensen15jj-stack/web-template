@@ -154,3 +154,21 @@
   gap: 8px;
   align-self: stretch;
 }
+
+/* Win over the shared Button colors regardless of stylesheet order */
+.submitButton.submitButton {
+  border: none;
+  border-radius: var(--anRadiusPill);
+  background-color: var(--anNavy);
+  color: var(--colorWhite);
+}
+
+.submitButton.submitButton:hover,
+.submitButton.submitButton:focus {
+  background-color: var(--anNavyLight);
+}
+
+.submitButton.submitButton:disabled {
+  background-color: var(--anLine);
+  color: var(--anMuted);
+}

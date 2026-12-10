@@ -2,7 +2,6 @@ import React from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
-import { Heading } from '../../../components';
 
 import css from './TransactionPanel.module.css';
 
@@ -60,9 +59,19 @@ const NextStepsMaybe = props => {
 
   return (
     <div className={classNames(css.nextStepsContainer, className)}>
-      <Heading as="h3" rootClassName={css.sectionHeading}>
+      <h3 className={css.nextStepsHeading}>
+        <svg
+          className={css.nextStepsIcon}
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" />
+        </svg>
         <FormattedMessage id="TransactionPanel.nextSteps.heading" />
-      </Heading>
+      </h3>
       <ul className={css.nextStepsList}>
         {steps.map(id => (
           <li key={id} className={css.nextStepsItem}>

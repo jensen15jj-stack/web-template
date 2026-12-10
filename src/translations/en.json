@@ -1649,5 +1649,6 @@
   "TransactionPanel.nextSteps.provider.completed.2": "Leave a review for {name} within 7 days after the job.",
   "TransactionPanel.nextSteps.provider.canceled.1": "This booking was canceled.",
   "TransactionPanel.nextSteps.provider.canceled.2": "Questions about this cancellation? Email hello@americanneighbor.us.",
-  "TransactionPanel.nextSteps.customer.accepted.5": "Need to cancel? Email hello@americanneighbor.us. Cancellations 24 or more hours before the job are free; later ones are reviewed case by case."
+  "TransactionPanel.nextSteps.customer.accepted.5": "Need to cancel? Email hello@americanneighbor.us. Cancellations 24 or more hours before the job are free; later ones are reviewed case by case.",
+  "TransactionPanel.serviceAddressMapLink": "Open in Google Maps →"
 }

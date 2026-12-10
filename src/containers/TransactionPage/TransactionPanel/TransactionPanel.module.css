@@ -512,37 +512,161 @@
   }
 }
 
-.serviceAddressNote {
-  margin: 6px 0 0 0;
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--colorGrey700);
-}
-
+/* "What happens next" card: brand card with a gold accent and numbered navy steps */
 .nextStepsContainer {
   margin: 24px 24px 0 24px;
-  padding: 18px 18px 6px 18px;
-  border-radius: 12px;
-  background-color: var(--colorGrey50);
-  border: 1px solid var(--colorGrey100);
+  padding: 20px 20px 8px 20px;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--anLine);
+  border-left: 4px solid var(--anGold);
+  border-radius: var(--anRadiusCard);
+  box-shadow: var(--anShadowCard);
 
   @media (--viewportMedium) {
-    padding: 24px 24px 8px 24px;
+    padding: 24px 28px 12px 28px;
   }
   @media (--viewportLarge) {
     margin: 32px 0 0 0;
   }
 }
 
+.nextStepsHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anGoldDark);
+}
+
+.nextStepsIcon {
+  flex-shrink: 0;
+}
+
 .nextStepsList {
   margin: 0;
-  padding-left: 20px;
-  list-style: disc;
+  padding: 0;
+  list-style: none;
+  counter-reset: nextStep;
 }
 
 .nextStepsItem {
-  margin: 0 0 12px 0;
+  position: relative;
+  counter-increment: nextStep;
+  margin: 0 0 14px 0;
+  padding: 1px 0 0 38px;
   font-size: 15px;
   line-height: 22px;
-  color: var(--colorGrey700);
+  color: var(--anInk);
+
+  &::before {
+    content: counter(nextStep);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--anRadiusPill);
+    background-color: var(--anNavy);
+    color: var(--colorWhite);
+    font-size: 12px;
+    line-height: 24px;
+    font-weight: var(--fontWeightBold);
+    text-align: center;
+  }
+}
+
+/* Job area / Job address card */
+.serviceAddressCard {
+  margin: 24px 24px 0 24px;
+  padding: 18px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background-color: var(--anNavySubtle);
+  border-radius: var(--anRadiusCard);
+
+  @media (--viewportMedium) {
+    padding: 20px 24px;
+  }
+  @media (--viewportLarge) {
+    margin: 24px 0 0 0;
+  }
+}
+
+.serviceAddressIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--anRadiusPill);
+  background-color: var(--anNavy);
+  color: var(--anGold);
+}
+
+.serviceAddressBody {
+  min-width: 0;
+}
+
+.serviceAddressLabel {
+  margin: 0 0 4px 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anMuted);
+}
+
+.serviceAddressText {
+  margin: 0;
+  padding: 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anNavy);
+}
+
+.serviceAddressLink,
+.serviceAddressLink:link,
+.serviceAddressLink:visited {
+  display: inline-block;
+  margin: 0;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anNavy);
+  text-decoration: none;
+}
+
+.serviceAddressLink:hover {
+  text-decoration: underline;
+  color: var(--anNavyLight);
+}
+
+.serviceAddressMapCta,
+.serviceAddressMapCta:link,
+.serviceAddressMapCta:visited {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anGoldDark);
+}
+
+.serviceAddressNote {
+  margin: 6px 0 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--anMuted);
 }

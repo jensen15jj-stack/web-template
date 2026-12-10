@@ -261,7 +261,8 @@ describe('ListingPage variants', () => {
       // Has details reviews title
       const reviewsTitle = getByRole('heading', { name: 'ListingPage.reviewsTitle' });
       expect(reviewsTitle).toBeInTheDocument();
-      const sectionReviews = within(reviewsTitle.parentNode.parentNode);
+      // Scope to the reviews section itself: the provider recap near the top repeats a snippet.
+      const sectionReviews = within(reviewsTitle.closest('section'));
       expect(sectionReviews.getByText('It was awesome!')).toBeInTheDocument();
       expect(sectionReviews.getByText('reviewerA display name')).toBeInTheDocument();
       expect(sectionReviews.getByText('June 2023')).toBeInTheDocument();
@@ -316,7 +317,8 @@ describe('ListingPage variants', () => {
       // Has details reviews title
       const reviewsTitle = getByRole('heading', { name: 'ListingPage.reviewsTitle' });
       expect(reviewsTitle).toBeInTheDocument();
-      const sectionReviews = within(reviewsTitle.parentNode.parentNode);
+      // Scope to the reviews section itself: the provider recap near the top repeats a snippet.
+      const sectionReviews = within(reviewsTitle.closest('section'));
       expect(sectionReviews.getByText('It was awesome!')).toBeInTheDocument();
       expect(sectionReviews.getByText('reviewerA display name')).toBeInTheDocument();
       expect(sectionReviews.getByText('June 2023')).toBeInTheDocument();

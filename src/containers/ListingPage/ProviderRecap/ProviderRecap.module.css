@@ -1,0 +1,144 @@
+@import '../../../styles/customMediaQueries.css';
+
+.root {
+  margin: 24px 0 0 0;
+  padding: 20px;
+  background-color: var(--colorWhite);
+  border: 1px solid var(--anLine);
+  border-left: 4px solid var(--anGold);
+  border-radius: var(--anRadiusCard);
+  box-shadow: var(--anShadowCard);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.identity {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 2px 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anGoldDark);
+}
+
+.name {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--fontWeightBold);
+  color: var(--anNavy);
+}
+
+.serviceLine {
+  margin: 2px 0 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--anMuted);
+}
+
+.ratingRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--anLine);
+}
+
+.stars {
+  /* Filled stars use the marketplace color; make them gold here only */
+  --marketplaceColor: var(--anGold);
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+}
+
+.ratingText {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anInk);
+}
+
+.noReviews {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--anMuted);
+}
+
+.snippets {
+  margin: 12px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snippet {
+  margin: 0 0 10px 0;
+  padding: 12px 14px;
+  background-color: var(--anNavySubtle);
+  border-radius: 12px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.snippetText {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--anInk);
+}
+
+.snippetAuthor {
+  margin: 6px 0 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anMuted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+
+.link,
+.link:link,
+.link:visited {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anGoldDark);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--anNavy);
+  text-decoration: underline;
+}

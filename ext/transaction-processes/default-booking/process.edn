@@ -118,6 +118,14 @@
     {:name :action/cancel-booking}],
    :from :state/accepted,
    :to :state/cancelled}
+  {:name :transition/operator-cancel-late,
+   :actor :actor.role/operator,
+   ;; American Neighbor late cancellation (less than 24h before the job).
+   ;; No refund or payout here: server/api/admin-late-cancel.js reverses the
+   ;; provider transfer and refunds the customer minus the service fee in Stripe.
+   :actions [{:name :action/cancel-booking}],
+   :from :state/accepted,
+   :to :state/cancelled}
   {:name :transition/review-1-by-provider,
    :actor :actor.role/provider,
    :actions [{:name :action/post-review-by-provider}],

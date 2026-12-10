@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Terms of Service" Claude Doc. Update both together.
 
 const termsMarkdown = `
-Last updated: December 6, 2026
+Last updated: December 9, 2026
 
 ## 1. Agreement
 
@@ -49,7 +49,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 **Booking.** A Customer sends a booking request. The booking is confirmed only when the Provider accepts it. Quote listings start with a request, and the price is agreed before booking.
 
-**Prices and the service fee.** Each Provider sets their own rate (the "Provider Rate"). Customers also pay American Neighbor a service fee of 12% of the Provider Rate, with a $5.00 minimum. Listings show the total a Customer pays: the Provider Rate plus the service fee. Checkout shows the Provider Rate and the service fee as separate lines. For each completed booking, the Provider receives the full Provider Rate, less only any refund or chargeback under these Terms. American Neighbor charges Providers no commission and pays its own payment-processing costs.
+**Prices and the service fee.** Each Provider sets their own rate (the "Provider Rate"). Customers also pay American Neighbor a service fee of 12% of the Provider Rate, with a $5.00 minimum. Listings show the total a Customer pays: the Provider Rate plus the service fee. Checkout shows the Provider Rate and the service fee as separate lines. For each completed booking, the Provider receives the full Provider Rate, less only any refund or chargeback under these Terms. American Neighbor charges Providers no commission and pays its own payment-processing costs. The service fee is refunded when a booking is declined, expires, is cancelled by the Provider, or is cancelled by the Customer 24 hours or more before the start time. It is not refunded for cancellations less than 24 hours before the start time or for no-shows (see Section 6).
 
 **Payments.** All payments run through our payment processor, Stripe. Customers pay by card at booking. Funds are held and released to the Provider after the booking is completed. Providers must set up a Stripe account to receive payouts, and agree to the [Stripe Connected Account Agreement](https://stripe.com/connect-account/legal).
 
@@ -65,10 +65,12 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 **Customer cancellations.**
 
+- **Before the Provider accepts:** you can withdraw your request at any time. Your card is not charged and the hold on it is released.
 - **24 hours or more before the start time:** full refund, including the service fee.
-- **Less than 24 hours before, or no-show:** we review case by case. We consider the reason and how much notice the Provider had. We may refund in full or decline a refund.
+- **Less than 24 hours before the start time:** you get back the Provider Rate, but the service fee is non-refundable. It acts as a late-cancellation fee and covers payment-processing costs that are not returned to us. The Provider is not paid for the booking.
+- **No-show** (you are not available at the start time and did not cancel): we review case by case. We consider the reason and what the Provider was told. We may refund the Provider Rate or decline a refund. The service fee is not refunded.
 
-**Provider cancellations.** If a Provider cancels a confirmed booking, the Customer gets a full refund. Providers who cancel repeatedly receive strikes. Three strikes may lead to removal from the platform.
+**Provider cancellations.** If a Provider cancels a confirmed booking, at any time, the Customer gets a full refund, including the service fee. Providers who cancel repeatedly receive strikes. Three strikes may lead to removal from the platform.
 
 **Problems with a job.** If a job was not done as booked, contact us within 48 hours of the scheduled end time. Bookings are marked complete automatically after that, and refunds may no longer be possible.
 

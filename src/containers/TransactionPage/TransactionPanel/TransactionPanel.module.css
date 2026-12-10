@@ -429,8 +429,7 @@
 /* Passed-in props for FeedSection subcomponent */
 .bookingLocationContainer,
 .deliveryInfoContainer,
-.inquiryMessageContainer,
-.feedContainer {
+.inquiryMessageContainer {
   margin: 24px 24px 0 24px;
 
   @media (--viewportMedium) {
@@ -669,4 +668,31 @@
   font-size: 14px;
   line-height: 20px;
   color: var(--anMuted);
+}
+
+/* Messages section: soft card holding the conversation */
+.feedContainer {
+  margin: 24px 24px 0 24px;
+  padding: 20px 16px;
+  background-color: var(--anBackground);
+  border: 1px solid var(--anLine);
+  border-radius: var(--anRadiusCard);
+
+  @media (--viewportMedium) {
+    padding: 24px;
+    margin: 32px 24px 0 24px;
+  }
+  @media (--viewportLarge) {
+    margin: 32px 0 0 0;
+  }
+}
+
+.feedContainer .sectionHeading {
+  margin: 0 0 8px 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--anGoldDark);
 }

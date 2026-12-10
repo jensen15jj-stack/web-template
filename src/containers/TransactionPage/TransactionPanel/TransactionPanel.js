@@ -17,6 +17,7 @@ import DetailCardImage from './DetailCardImage';
 import DeliveryInfoMaybe from './DeliveryInfoMaybe';
 import BookingLocationMaybe from './BookingLocationMaybe';
 import ServiceAddressMaybe from './ServiceAddressMaybe';
+import NextStepsMaybe from './NextStepsMaybe';
 import FeedSection from './FeedSection';
 import DiminishedActionButtonMaybe from './DiminishedActionButtonMaybe';
 import PanelHeading from './PanelHeading';
@@ -226,6 +227,13 @@ export class TransactionPanelComponent extends Component {
               listingId={listing?.id?.uuid}
               listingTitle={listingTitle}
               listingDeleted={listingDeleted}
+            />
+
+            <NextStepsMaybe
+              processName={stateData.processName}
+              processState={stateData.processState}
+              transactionRole={transactionRole}
+              otherUserName={otherUserDisplayNameString}
             />
 
             {requestQuote}

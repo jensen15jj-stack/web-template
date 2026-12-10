@@ -32,3 +32,42 @@
     margin-top: 0;
   }
 }
+
+.textarea {
+  min-height: 120px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--anInk);
+  background-color: var(--colorWhite);
+  border: 1px solid var(--anLine);
+  border-radius: var(--anRadiusCard);
+  box-shadow: none;
+
+  &::placeholder {
+    color: var(--anMuted);
+  }
+
+  &:hover {
+    border-color: var(--anNavyLight);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--anNavy);
+    box-shadow: 0 0 0 3px var(--anNavySubtle);
+  }
+}
+
+.submitButton.submitButton {
+  min-height: 52px;
+  border: none;
+  border-radius: var(--anRadiusPill);
+  background-color: var(--anNavy);
+  color: var(--colorWhite);
+}
+
+.submitButton.submitButton:hover,
+.submitButton.submitButton:focus {
+  background-color: var(--anNavyLight);
+}

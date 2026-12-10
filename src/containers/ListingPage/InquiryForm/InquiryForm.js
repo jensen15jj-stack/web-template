@@ -79,6 +79,7 @@ const InquiryForm = props => (
           </Heading>
           <FieldTextInput
             className={css.field}
+            inputRootClass={css.textarea}
             type="textarea"
             name="message"
             id={formId ? `${formId}.message` : 'message'}
@@ -88,7 +89,12 @@ const InquiryForm = props => (
           />
           <div className={submitButtonWrapperClassName}>
             <ErrorMessage error={sendInquiryError} />
-            <PrimaryButton type="submit" inProgress={submitInProgress} disabled={submitDisabled}>
+            <PrimaryButton
+              className={css.submitButton}
+              type="submit"
+              inProgress={submitInProgress}
+              disabled={submitDisabled}
+            >
               <FormattedMessage id="InquiryForm.submitButtonText" />
             </PrimaryButton>
           </div>

@@ -52,6 +52,7 @@ import Notifications from './Notifications/Notifications';
 import SectionReviews from './SectionReviews';
 import SectionAuthorMaybe from './SectionAuthorMaybe';
 import ProviderRecap from './ProviderRecap/ProviderRecap';
+import ListingCategory from './ListingCategory';
 import SectionMapMaybe from './SectionMapMaybe';
 import SectionGallery from './SectionGallery';
 import CustomListingFields from './CustomListingFields';
@@ -264,6 +265,7 @@ export const ListingPageComponent = props => {
             <div
               className={showListingImage ? css.mobileHeading : css.noListingImageHeadingProduct}
             >
+              <ListingCategory publicData={publicData} />
               {showListingImage ? (
                 <H2 as="h1" className={css.orderPanelTitle}>
                   <FormattedMessage id="ListingPage.orderTitle" values={{ title: richTitle }} />
@@ -336,9 +338,12 @@ export const ListingPageComponent = props => {
                   <FormattedMessage id="ListingPage.orderTitle" values={{ title: richTitle }} />
                 }
                 titleDesktop={
-                  <H4 as="h1" className={css.orderPanelTitle}>
-                    <FormattedMessage id="ListingPage.orderTitle" values={{ title: richTitle }} />
-                  </H4>
+                  <>
+                    <ListingCategory publicData={publicData} />
+                    <H4 as="h1" className={css.orderPanelTitle}>
+                      <FormattedMessage id="ListingPage.orderTitle" values={{ title: richTitle }} />
+                    </H4>
+                  </>
                 }
                 sectionHeadingAs="h2"
                 payoutDetailsWarning={payoutDetailsWarning}

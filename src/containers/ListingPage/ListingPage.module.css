@@ -859,3 +859,37 @@
     display: block;
   }
 }
+
+/* Category above the listing title */
+.listingCategory {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px 0;
+  padding: 0;
+}
+
+.listingCategoryMain {
+  padding: 4px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anNavy);
+  background-color: var(--anGoldSubtle);
+  border-radius: var(--anRadiusPill);
+}
+
+.listingCategorySub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anMuted);
+}
+
+.listingCategorySep {
+  color: var(--anGoldDark);
+}

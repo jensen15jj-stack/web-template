@@ -2,12 +2,18 @@ import React from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage } from '../../../util/reactIntl';
-import { ExternalLink, Heading } from '../../../components';
+import { ExternalLink } from '../../../components';
 
 import css from './TransactionPanel.module.css';
 
 const formatArea = ({ city, state, postalCode } = {}) =>
   [city, [state, postalCode].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+
+const PinIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+  </svg>
+);
 
 /**
  * Shows where the job is.
@@ -30,7 +36,7 @@ const ServiceAddressMaybe = props => {
   if (!serviceArea && !serviceAddress) {
     return null;
   }
-  const classes = classNames(rootClassName || css.bookingLocationContainer, className);
+  const classes = classNames(rootClassName || css.serviceAddressCard, className);
 
   if (serviceAddress?.line1) {
     const { line1, line2 } = serviceAddress;
@@ -39,15 +45,23 @@ const ServiceAddressMaybe = props => {
     const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}`;
     return (
       <div className={classes}>
-        <Heading as="h3" rootClassName={css.sectionHeading}>
-          <FormattedMessage id="TransactionPanel.serviceAddressHeading" />
-        </Heading>
-        <div className={css.bookingLocationContent}>
-          <ExternalLink className={css.bookingLocationAddress} href={mapsHref}>
+        <span className={css.serviceAddressIcon}>
+          <PinIcon />
+        </span>
+        <div className={css.serviceAddressBody}>
+          <h3 className={css.serviceAddressLabel}>
+            <FormattedMessage id="TransactionPanel.serviceAddressHeading" />
+          </h3>
+          <ExternalLink className={css.serviceAddressLink} href={mapsHref}>
             {street}
             <br />
             {formatArea(serviceAddress)}
           </ExternalLink>
+          <div>
+            <ExternalLink className={css.serviceAddressMapCta} href={mapsHref}>
+              <FormattedMessage id="TransactionPanel.serviceAddressMapLink" />
+            </ExternalLink>
+          </div>
         </div>
       </div>
     );
@@ -55,11 +69,14 @@ const ServiceAddressMaybe = props => {
 
   return (
     <div className={classes}>
-      <Heading as="h3" rootClassName={css.sectionHeading}>
-        <FormattedMessage id="TransactionPanel.serviceAreaHeading" />
-      </Heading>
-      <div className={css.bookingLocationContent}>
-        <p className={css.bookingLocationAddress}>{formatArea(serviceArea)}</p>
+      <span className={css.serviceAddressIcon}>
+        <PinIcon />
+      </span>
+      <div className={css.serviceAddressBody}>
+        <h3 className={css.serviceAddressLabel}>
+          <FormattedMessage id="TransactionPanel.serviceAreaHeading" />
+        </h3>
+        <p className={css.serviceAddressText}>{formatArea(serviceArea)}</p>
         <p className={css.serviceAddressNote}>
           <FormattedMessage
             id={

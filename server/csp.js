@@ -55,6 +55,9 @@ const defaultDirectives = {
     '*.imgix.net',
     'sharetribe.imgix.net', // Safari 9.1 didn't recognize asterisk rule.
 
+    // American Neighbor: past-work photo uploads (Cloudinary)
+    'api.cloudinary.com',
+
     // Google Analytics
     // TODO: Signals support needs more work
     // https://developers.google.com/tag-platform/security/guides/csp
@@ -90,6 +93,9 @@ const defaultDirectives = {
     ...devImagesMaybe,
     '*.imgix.net',
     'sharetribe.imgix.net', // Safari 9.1 didn't recognize asterisk rule.
+
+    // American Neighbor: past-work photos (Cloudinary)
+    'res.cloudinary.com',
 
     // Styleguide placeholder images
     'picsum.photos',

@@ -176,3 +176,19 @@ export const lateCancelExecute = txId => {
     headers: { Accept: 'application/json' },
   });
 };
+
+// American Neighbor: past-work photos in Cloudinary. See server/api/past-work.js.
+export const pastWorkStatus = () => {
+  return request('/api/past-work/status', {
+    method: methods.GET,
+    headers: { Accept: 'application/json' },
+  });
+};
+
+export const pastWorkSign = () => {
+  return post('/api/past-work/sign', {});
+};
+
+export const pastWorkDelete = publicId => {
+  return post('/api/past-work/delete', { publicId });
+};

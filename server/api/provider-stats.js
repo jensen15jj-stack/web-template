@@ -17,12 +17,13 @@
 const integrationApi = require('../api-util/integrationApi');
 
 // Completed states in default-booking (delivered, reviewed*) and default-negotiation (completed, reviewed*).
+// The Integration API wants full state names, e.g. "state/delivered".
 const COMPLETED_STATES = [
-  'delivered',
-  'completed',
-  'reviewed-by-customer',
-  'reviewed-by-provider',
-  'reviewed',
+  'state/delivered',
+  'state/completed',
+  'state/reviewed-by-customer',
+  'state/reviewed-by-provider',
+  'state/reviewed',
 ];
 
 const CACHE_MS = 10 * 60 * 1000;

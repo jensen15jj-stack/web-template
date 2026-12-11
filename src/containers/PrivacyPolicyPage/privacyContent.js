@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Privacy Policy" Claude Doc. Update both together.
 
 const privacyMarkdown = `
-Last updated: December 8, 2026
+Last updated: December 10, 2026
 
 ## 1. Who we are
 
@@ -50,7 +50,7 @@ Providers must show proof of current or former military service before they can 
 We share information only as needed to run the platform:
 
 - **With other users.** Your public profile, listings, reviews and branch and service status are visible to visitors. After a booking, the Customer and Provider see what they need to complete the job, such as name and messages. While a booking request is pending, the Provider sees only the town, state and ZIP code of the service address; the street address is shared with the Provider when they accept the booking.
-- **With service providers** who run the platform for us: Sharetribe (marketplace software and data hosting), Stripe (payments and payouts), our website host, map and email providers. They may use your information only to provide their services to us.
+- **With service providers** who run the platform for us: Sharetribe (marketplace software and data hosting), Stripe (payments and payouts), Cloudinary (storage for photos Providers add to their profiles), our website host, map and email providers. They may use your information only to provide their services to us.
 - **For legal reasons.** To follow the law or a valid legal request, protect someone's safety, or enforce our Terms.
 - **If the business changes hands.** In a merger, sale or similar event, information may transfer to the new owner under this policy.
 

@@ -1670,5 +1670,19 @@
   "ProviderHighlights.quoteUnit": "for larger jobs",
   "ProviderHighlights.priceNote": "Prices include the service fee. The final price depends on the job.",
   "ProviderHighlights.services": "Services offered",
-  "ProviderHighlights.service": "Military service"
+  "ProviderHighlights.service": "Military service",
+  "PastWorkPhotos.title": "Past work photos",
+  "PastWorkPhotos.help": "Show customers what you've done. Add up to {max} photos of finished jobs (JPG, PNG or HEIC, up to 10 MB each). Don't include customers' faces, house numbers or anything private.",
+  "PastWorkPhotos.notSetUp": "Photo uploads are coming soon.",
+  "PastWorkPhotos.add": "+ Add photos",
+  "PastWorkPhotos.uploading": "Uploading…",
+  "PastWorkPhotos.remove": "Remove photo",
+  "PastWorkPhotos.alt": "Past work photo",
+  "PastWorkPhotos.full": "You've added the maximum of {max} photos. Remove one to add another.",
+  "PastWorkPhotos.tooBig": "Some photos were over 10 MB and were skipped.",
+  "PastWorkPhotos.tooMany": "You can show up to {max} photos, so only the first ones were added.",
+  "PastWorkPhotos.uploadFailed": "A photo couldn't be uploaded. Please try again.",
+  "PastWorkPhotos.removeFailed": "That photo couldn't be removed. Please try again.",
+  "ProviderHighlights.pastWork": "Past work",
+  "ProviderHighlights.pastWorkAlt": "Past work photo {index}"
 }

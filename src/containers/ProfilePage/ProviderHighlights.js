@@ -11,6 +11,7 @@ import {
   getPriceRanges,
   useCompletedJobs,
 } from '../../util/providerProfile';
+import { cloudinaryVariant, getPastWorkPhotos } from '../../util/pastWork';
 
 import { ReviewRating } from '../../components';
 
@@ -41,7 +42,9 @@ const ProviderHighlights = props => {
   const intl = useIntl();
   const { user, publicData = {}, listings = [], reviewsOfProvider = [] } = props;
   const { branch, status } = getServiceParts(user, config);
-  const isProvider = listings.length > 0 || !!publicData[WHAT_I_CAN_DO_KEY] || !!branch;
+  const pastWork = getPastWorkPhotos(publicData);
+  const isProvider =
+    listings.length > 0 || !!publicData[WHAT_I_CAN_DO_KEY] || !!branch || pastWork.length > 0;
   const completedJobs = useCompletedJobs(isProvider ? user?.id?.uuid : null);
   if (!isProvider) {
     return null;
@@ -125,6 +128,36 @@ const ProviderHighlights = props => {
           <p className={css.whatICanDo}>
             {richText(whatICanDo, { linkify: true, longWordMinLength: 20 })}
           </p>
+        </div>
+      ) : null}
+
+      {pastWork.length > 0 ? (
+        <div className={css.block}>
+          <h2 className={css.blockTitle}>
+            <FormattedMessage id="ProviderHighlights.pastWork" />
+          </h2>
+          <ul className={css.pastWork}>
+            {pastWork.map((p, i) => (
+              <li key={p.publicId} className={css.pastWorkItem}>
+                <a
+                  className={css.pastWorkLink}
+                  href={cloudinaryVariant(p.url, 'c_limit,w_1600,h_1600')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    className={css.pastWorkImage}
+                    src={cloudinaryVariant(p.url, 'c_fill,w_400,h_400')}
+                    alt={intl.formatMessage(
+                      { id: 'ProviderHighlights.pastWorkAlt' },
+                      { index: i + 1 }
+                    )}
+                    loading="lazy"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       ) : null}
 

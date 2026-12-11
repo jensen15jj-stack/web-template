@@ -21,6 +21,7 @@ import TopbarContainer from '../../containers/TopbarContainer/TopbarContainer';
 import FooterContainer from '../../containers/FooterContainer/FooterContainer';
 
 import ProfileSettingsForm from './ProfileSettingsForm/ProfileSettingsForm';
+import PastWorkPhotos from './PastWorkPhotos/PastWorkPhotos';
 
 import { updateProfile, uploadImage } from './ProfileSettingsPage.duck';
 import css from './ProfileSettingsPage.module.css';
@@ -182,6 +183,15 @@ export const ProfileSettingsPageComponent = props => {
             <ViewProfileLink userUUID={user?.id?.uuid} isUnauthorizedUser={isUnauthorizedUser} />
           </div>
           {profileSettingsForm}
+          {user.id && userType === 'provider' ? (
+            <PastWorkPhotos
+              publicData={publicData}
+              onSave={data => {
+                const result = onUpdateProfile(data);
+                return result && typeof result.unwrap === 'function' ? result.unwrap() : result;
+              }}
+            />
+          ) : null}
         </div>
       </LayoutSingleColumn>
     </Page>

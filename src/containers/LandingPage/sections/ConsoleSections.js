@@ -7,6 +7,12 @@ import Field from '../../PageBuilder/Field';
 import { pickFieldOptions } from '../../PageBuilder/PageBuilder.helpers';
 import { Link } from '../../PageBuilder/Primitives/Link';
 
+import {
+  sortByCategoryOrder,
+  categoryIdFromHref,
+  categoryIdFromName,
+} from '../../../util/categoryOrder';
+
 import { Icon, iconNameForTitle } from './icons';
 import { parseBlockText } from './landingSections';
 
@@ -52,7 +58,15 @@ const SectionHeader = props => {
  * @returns {JSX.Element} section with service tiles
  */
 export const SectionServiceTiles = props => {
-  const { sectionId, title, description, blocks = [], options } = props;
+  const { sectionId, title, description, blocks: rawBlocks = [], options } = props;
+  // Show tiles in the site-wide category order (src/util/categoryOrder.js), whatever the
+  // block order in Console.
+  const blocks = sortByCategoryOrder(
+    rawBlocks,
+    block =>
+      categoryIdFromHref(parseBlockText(block.text?.content).link?.href) ||
+      categoryIdFromName(block.title?.content)
+  );
   return (
     <section id={sectionId} className={classNames(css.section, css.sectionTinted)}>
       <div className={css.inner}>

@@ -422,7 +422,7 @@ export const SectionIconCards = props => {
 export const SectionTwoWays = props => {
   const { sectionId, title, description, blocks = [], options } = props;
   return (
-    <section id={sectionId} className={classNames(css.section, css.sectionTinted)}>
+    <section id={sectionId} className={css.section}>
       <div className={css.inner}>
         <SectionHeader title={title} description={description} options={options} />
         <div className={css.twoWaysGrid}>

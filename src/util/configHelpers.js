@@ -1,4 +1,5 @@
 import { subUnitDivisors } from '../config/settingsCurrency';
+import { sortByCategoryOrder } from './categoryOrder';
 import { getSupportedProcessesInfo, isBookingProcessAlias } from '../transactions/transaction';
 import { sanitizeText } from './sanitize';
 import { EXTENDED_DATA_SCHEMA_TYPES } from './types';
@@ -1798,7 +1799,14 @@ export const mergeConfig = (configAsset = {}, defaultConfigs = {}) => {
     getListingMinimumPrice(configAsset.transactionSize) ||
     defaultConfigs.listingMinimumPriceSubUnits;
 
-  const validHostedCategories = validateCategoryConfig(configAsset.categories);
+  // American Neighbor: main categories follow the site-wide order (src/util/categoryOrder.js).
+  const validatedCategories = validateCategoryConfig(configAsset.categories);
+  const validHostedCategories = validatedCategories?.categories
+    ? {
+        ...validatedCategories,
+        categories: sortByCategoryOrder(validatedCategories.categories, c => c.id),
+      }
+    : validatedCategories;
   const categoryConfiguration = getBuiltInCategorySpecs(validHostedCategories);
   const listingConfiguration = mergeListingConfig(
     configAsset,

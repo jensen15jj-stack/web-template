@@ -597,7 +597,7 @@
   "LandingSections.faq.area.question": "Where is American Neighbor available?",
   "LandingSections.faq.becomeProvider.answer": "Create an account, complete verification, and list your services. Listing is free. If you are Active Duty, or National Guard or Reserve on orders, check your command's rules on off-duty employment before you start.",
   "LandingSections.faq.becomeProvider.question": "How do I become a provider?",
-  "LandingSections.faq.government.answer": "No. American Neighbor is a private business. It is not affiliated with, endorsed by, or sponsored by the Department of War, any military branch or installation, or the Department of Veterans Affairs.",
+  "LandingSections.faq.government.answer": "No. AMERICAN NEIGHBOR LLC is a privately owned and independently operated marketplace. It is not affiliated with, sponsored by, or endorsed by the U.S. Department of Defense (also called the Department of War), any branch of the U.S. Armed Forces, any military installation, the Department of Veterans Affairs, or any other government agency. Military affiliation is shown for information only. It is not a government endorsement, professional certification, license, background check, security clearance verification or guarantee of service quality. Providers offer their services in their personal capacity, not as representatives of the U.S. Government, and are responsible for following applicable military regulations, ethics rules and off-duty employment policies.",
   "LandingSections.faq.government.question": "Is American Neighbor part of the military or the government?",
   "LandingSections.faq.payment.answer": "You pay securely online when you book. Payments are processed by Stripe, so your card details are never shared with the provider.",
   "LandingSections.faq.payment.question": "How do I pay?",
@@ -609,7 +609,7 @@
   "LandingSections.faqLink": "More on trust and safety",
   "LandingSections.faqTitle": "Good to know",
   "LandingSections.missionCta": "Find a provider",
-  "LandingSections.missionText": "Our providers are dependable professionals — Active Duty, National Guard, Reserve, Veterans, and Retirees — who bring real experience, discipline, and craftsmanship to everyday jobs around your home.",
+  "LandingSections.missionText": "Our providers are Active Duty, National Guard, Reserve, Veterans and Retirees running their own local businesses. Read their reviews before you book.",
   "LandingSections.missionTitle": "Hire help from the military community",
   "LandingSections.reviews.bothSides.text": "Customers review providers, and providers review customers. Everyone is accountable.",
   "LandingSections.reviews.bothSides.title": "Both sides are reviewed",
@@ -1063,7 +1063,7 @@
   "SearchPage.searchError": "Search failed. Please try again.",
   "SearchResultsPanel.screenreader.pagination": "Pagination",
   "SeatsFilter.labelSelected": "Seats: {seatCount}",
-  "SectionFooter.disclaimer": "American Neighbor is a private business. It is not affiliated with, endorsed by, or sponsored by the Department of War, any military branch or installation, or the Department of Veterans Affairs.",
+  "SectionFooter.disclaimer": "AMERICAN NEIGHBOR LLC is a privately owned and independently operated marketplace. It is not affiliated with, sponsored by, or endorsed by the U.S. Department of Defense (also called the Department of War), any branch of the U.S. Armed Forces, any military installation, the Department of Veterans Affairs, or any other government agency. Military affiliation is shown for information only. It is not a government endorsement, professional certification, license, background check, security clearance verification or guarantee of service quality. Providers offer their services in their personal capacity, not as representatives of the U.S. Government, and are responsible for following applicable military regulations, ethics rules and off-duty employment policies.",
   "SectionHeroSplit.becomeProvider": "Become a provider",
   "SectionHeroSplit.check.military": "Military service confirmed",
   "SectionHeroSplit.checksNote": "We only show checks we actually do. We don't run background checks yet.",
@@ -1720,5 +1720,6 @@
   "CancelBooking.confirm": "Cancel booking",
   "CancelBooking.confirmWithdraw": "Withdraw request",
   "CancelBooking.keep": "Keep booking",
-  "CancelBooking.close": "Close"
+  "CancelBooking.close": "Close",
+  "ProviderHighlights.serviceNote": "Military status is verified by American Neighbor and shown for information only. It is not an endorsement by the Department of Defense or any military branch."
 }

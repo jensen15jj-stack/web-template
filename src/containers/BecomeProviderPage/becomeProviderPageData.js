@@ -57,8 +57,8 @@ export const becomeProviderPageData = {
         card(
           'credential',
           'shield',
-          'Your service is your credential',
-          'Every provider is verified as Active Duty, National Guard, Reserve, Veteran or Retiree. Your branch and status show on your profile, like "Army National Guard" or "Air Force Retired," so neighbors know they are hiring from a community built on service.'
+          'A community built on service',
+          'Every provider is verified as Active Duty, National Guard, Reserve, Veteran or Retiree. Your branch and status appear on your profile, like "Army National Guard" or "Air Force Retired," so neighbors know you are part of the military community. Military status is shown for information only. It is not a license, a qualification or an endorsement by the Department of Defense.'
         ),
         card(
           'yours',
@@ -108,7 +108,7 @@ export const becomeProviderPageData = {
           'activeduty',
           'shield',
           'Serving on Active Duty or on orders?',
-          'Most Active Duty members, and National Guard and Reserve members while on orders, need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services. Drilling National Guard and Reserve members should follow their unit\'s rules on civilian work.'
+          'Most Active Duty members, and National Guard and Reserve members while on orders, need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services. Drilling National Guard and Reserve members should follow their unit\'s rules on civilian work. Promote your business in your personal capacity only: no photos in uniform, no rank or official title in your name or listings, and no unit patches, seals or military logos.'
         ),
         card(
           'own-business',

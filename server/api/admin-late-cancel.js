@@ -93,6 +93,8 @@ const loadTransaction = async txId => {
     lastTransition: attrs.lastTransition,
     metadata: attrs.metadata || {},
     listingTitle: listing?.attributes?.title || '',
+    customerId: customer?.id || null,
+    providerId: provider?.id || null,
     customerName: customer?.attributes?.profile?.displayName || '',
     providerName: provider?.attributes?.profile?.displayName || '',
     bookingStart: start,
@@ -126,7 +128,7 @@ const preview = async txId => {
   };
 };
 
-const execute = async (txId, adminId) => {
+const execute = async (txId, adminId, extraMetadata = {}) => {
   const tx = await preview(txId);
   if (!tx.canCancel) {
     const err = new Error(tx.reason);
@@ -202,13 +204,14 @@ const execute = async (txId, adminId) => {
         currency: tx.payin.currency,
         stripeRefundId: refund.id,
       },
+      ...extraMetadata,
     },
   });
 
   return { ...tx, alreadyDone: true, stripeRefundId: refund.id };
 };
 
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   const { txId } = req.params;
   if (!UUID_RE.test(txId || '')) {
     return res.status(400).json({ error: 'Invalid transaction ID.' });
@@ -228,3 +231,9 @@ module.exports = async (req, res) => {
     return res.status(e.status && e.status < 600 ? e.status : 500).json({ error: e.message });
   }
 };
+
+module.exports = handler;
+// Shared with server/api/cancel-booking.js (self-serve cancellations).
+module.exports.loadTransaction = loadTransaction;
+module.exports.executeLateCancel = execute;
+module.exports.ACCEPTED_TRANSITIONS = ACCEPTED_TRANSITIONS;

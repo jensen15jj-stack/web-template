@@ -19,6 +19,7 @@ const deleteAccount = require('./api/delete-account');
 const providerStats = require('./api/provider-stats');
 const adminLateCancel = require('./api/admin-late-cancel');
 const pastWork = require('./api/past-work');
+const cancelBooking = require('./api/cancel-booking');
 
 const createUserWithIdp = require('./api/auth/createUserWithIdp');
 
@@ -65,6 +66,8 @@ router.post('/admin/late-cancel/:txId', adminLateCancel);
 router.get('/past-work/status', pastWork('status'));
 router.post('/past-work/sign', pastWork('sign'));
 router.post('/past-work/delete', pastWork('delete'));
+router.get('/bookings/:txId/cancel', cancelBooking);
+router.post('/bookings/:txId/cancel', cancelBooking);
 
 // Create user with identity provider (e.g. Facebook or Google)
 // This endpoint is called to create a new user after user has confirmed

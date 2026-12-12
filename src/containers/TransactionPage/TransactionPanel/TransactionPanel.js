@@ -18,6 +18,7 @@ import DeliveryInfoMaybe from './DeliveryInfoMaybe';
 import BookingLocationMaybe from './BookingLocationMaybe';
 import ServiceAddressMaybe from './ServiceAddressMaybe';
 import NextStepsMaybe from './NextStepsMaybe';
+import CancelBookingMaybe from './CancelBookingMaybe';
 import FeedSection from './FeedSection';
 import DiminishedActionButtonMaybe from './DiminishedActionButtonMaybe';
 import PanelHeading from './PanelHeading';
@@ -132,6 +133,9 @@ export class TransactionPanelComponent extends Component {
       hasViewingRights,
       transactionFieldsComponent,
       sendMessageForm,
+      transactionId,
+      lastTransition,
+      bookingStart,
     } = this.props;
 
     const hasTransitions = transitions.length > 0;
@@ -240,6 +244,13 @@ export class TransactionPanelComponent extends Component {
             {offer}
             {transactionFieldsComponent}
             <ServiceAddressMaybe protectedData={protectedData} isProvider={isProvider} />
+            <CancelBookingMaybe
+              processName={stateData.processName}
+              lastTransition={lastTransition}
+              transactionRole={transactionRole}
+              transactionId={transactionId?.uuid}
+              bookingStart={bookingStart}
+            />
             {fileAttachments}
 
             {!isInquiryProcess ? (

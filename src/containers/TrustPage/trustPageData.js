@@ -93,7 +93,7 @@ export const trustPageData = {
         textBlock(
           'not-a-government-service',
           'Not a government service',
-          'American Neighbor is a private business with no connection to, or endorsement from, the Department of War, any military branch or installation, or the Department of Veterans Affairs. Military service describes our community. It is not a guarantee of skill, honesty or safety, so read reviews and use good judgment. In an emergency, call 911.'
+          'AMERICAN NEIGHBOR LLC is a privately owned and independently operated marketplace. It is not affiliated with, sponsored by, or endorsed by the U.S. Department of Defense (also called the Department of War), any branch of the U.S. Armed Forces, any military installation, the Department of Veterans Affairs, or any other government agency. Military affiliation is shown for information only. It is not a government endorsement, professional certification, license, background check, security clearance verification or guarantee of service quality. Providers offer their services in their personal capacity, not as representatives of the U.S. Government, and are responsible for following applicable military regulations, ethics rules and off-duty employment policies. Military service describes our community. It is not a guarantee of skill, honesty or safety, so read reviews and use good judgment. In an emergency, call 911.'
         ),
       ],
     },

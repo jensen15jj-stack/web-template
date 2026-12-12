@@ -87,6 +87,9 @@ const ProviderHighlights = props => {
               {branch ? <li className={css.serviceTagPrimary}>{branch}</li> : null}
               {status ? <li className={css.serviceTag}>{status}</li> : null}
             </ul>
+            <p className={css.serviceNote}>
+              <FormattedMessage id="ProviderHighlights.serviceNote" />
+            </p>
           </div>
         </div>
       ) : null}

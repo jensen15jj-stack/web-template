@@ -43,7 +43,14 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Showing up as booked and doing the work in a safe, professional way.
 - Keeping your branch and service status current. Update it if it changes, for example from Active Duty to Veteran, or from Reserve to Retired.
 
-**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them. American Neighbor does not represent or speak for the Department of War or any service branch.
+**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them, including getting any approval their command requires before listing. Providers offer services in their personal capacity only. In their profile, listings and messages, Providers may not:
+
+- Use photos of themselves in uniform or wearing an identifying device such as a badge, lanyard or CAC.
+- Use a military rank or official title in their display name, listing titles or descriptions. Branch and service status appear only in the verified profile field.
+- Use unit patches, seals, emblems, or Department of Defense or military service logos.
+- Say or suggest that the military, a unit or an installation approves of their business.
+
+American Neighbor does not represent or speak for the U.S. Department of Defense (also called the Department of War) or any service branch. Military status shown on the platform is for information only and is not an endorsement, certification or license.
 
 ## 5. Bookings, pricing and payments
 

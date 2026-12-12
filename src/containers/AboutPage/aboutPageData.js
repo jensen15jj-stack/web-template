@@ -41,13 +41,13 @@ export const aboutPageData = {
           'mission',
           'shield',
           'Our mission',
-          'Give neighbors confidence in who they are inviting into their homes and businesses, by building a verified military workforce they can trust.'
+          'Give neighbors confidence in who they are inviting into their homes and businesses, by connecting them with verified members of the military community who run their own businesses.'
         ),
         card(
           'tribute',
           'medal',
           'A tribute to those who serve',
-          'We are dedicated to the Active Duty, National Guard and Reserve members, Veterans and Retirees who bring discipline, experience, and integrity to everyday work.'
+          'We are dedicated to the Active Duty, National Guard and Reserve members, Veterans and Retirees who bring their own experience to everyday work.'
         ),
         card(
           'community',

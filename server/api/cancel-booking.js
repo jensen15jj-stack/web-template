@@ -157,8 +157,17 @@ const execute = async ({ sdk, userId, txId, reason, note }) => {
   // No reason here: transaction metadata is readable by both parties.
   const cancellation = { by: plan.role, at, policy: plan.policy };
 
+  let refundPending = false;
   if (plan.policy === 'late') {
-    await executeLateCancel(txId, userId, { cancellation });
+    try {
+      await executeLateCancel(txId, userId, { cancellation });
+    } catch (e) {
+      // The booking is cancelled; only the Stripe refund failed. Finish it from
+      // /admin/late-cancel (safe to retry). Don't tell the customer it wasn't cancelled.
+      if (e.code !== 'refund-pending') throw e;
+      refundPending = true;
+      console.error('cancel-booking: late refund pending', txId, e.message);
+    }
   } else {
     const transition =
       plan.policy === 'withdraw' ? 'transition/operator-decline' : 'transition/cancel';
@@ -171,7 +180,7 @@ const execute = async ({ sdk, userId, txId, reason, note }) => {
 
   await logReason(userId, { txId, at, role: plan.role, policy: plan.policy, reason, note: cleanNote });
   await notifyOtherParty(sdk, txId);
-  return { ...plan, done: true };
+  return { ...plan, done: true, refundPending };
 };
 
 module.exports = async (req, res) => {

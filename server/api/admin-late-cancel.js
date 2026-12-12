@@ -42,14 +42,14 @@ const requireAdmin = async (req, res) => {
   }
 };
 
-const stripe = async (method, path, params, idempotencyKey) => {
+const stripe = async (method, path, params, idempotencyKey, apiVersion = STRIPE_VERSION) => {
   const body = params ? new URLSearchParams(params).toString() : undefined;
   const url = method === 'GET' && body ? `${STRIPE_API}${path}?${body}` : `${STRIPE_API}${path}`;
   const res = await fetch(url, {
     method,
     headers: {
       Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}`,
-      'Stripe-Version': STRIPE_VERSION,
+      'Stripe-Version': apiVersion,
       ...(method !== 'GET' ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
       ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
     },
@@ -92,6 +92,8 @@ const loadTransaction = async txId => {
     processName: attrs.processName,
     lastTransition: attrs.lastTransition,
     metadata: attrs.metadata || {},
+    stripePaymentIntentId:
+      attrs.protectedData?.stripePaymentIntents?.default?.stripePaymentIntentId || null,
     listingTitle: listing?.attributes?.title || '',
     customerId: customer?.id || null,
     providerId: provider?.id || null,
@@ -106,10 +108,22 @@ const loadTransaction = async txId => {
   };
 };
 
-const findPaymentIntent = async txId => {
-  const result = await stripe('GET', '/payment_intents/search', {
-    query: `metadata['sharetribe-transaction-id']:'${txId}'`,
-  });
+// Sharetribe saves the PaymentIntent ID on the transaction; read it directly. Stripe's search
+// API is only a fallback: it needs API version 2020-08-27+ and lags about a minute behind.
+const findPaymentIntent = async (txId, paymentIntentId) => {
+  if (paymentIntentId) {
+    const pi = await stripe('GET', `/payment_intents/${paymentIntentId}`);
+    if (pi?.status === 'succeeded') {
+      return pi;
+    }
+  }
+  const result = await stripe(
+    'GET',
+    '/payment_intents/search',
+    { query: `metadata['sharetribe-transaction-id']:'${txId}'` },
+    null,
+    '2020-08-27'
+  );
   return (result?.data || []).find(pi => pi.status === 'succeeded') || null;
 };
 
@@ -150,8 +164,27 @@ const execute = async (txId, adminId, extraMetadata = {}) => {
     });
   }
 
+  if (Object.keys(extraMetadata).length > 0) {
+    await integrationApi.post('/transactions/update_metadata', {
+      id: txId,
+      metadata: extraMetadata,
+    });
+  }
+
   // 2. Stripe: find the payment, reverse the provider transfer in full, refund the customer.
-  const pi = await findPaymentIntent(txId);
+  // If anything here fails, the booking is already cancelled: the error is marked
+  // refund-pending so it can be finished from /admin/late-cancel (every call is idempotent).
+  try {
+    return await refundInStripe(tx, txId, adminId, extraMetadata);
+  } catch (e) {
+    e.code = 'refund-pending';
+    e.status = 502;
+    throw e;
+  }
+};
+
+const refundInStripe = async (tx, txId, adminId, extraMetadata) => {
+  const pi = await findPaymentIntent(txId, tx.stripePaymentIntentId);
   if (!pi) {
     const err = new Error(
       'Booking cancelled, but no Stripe payment was found yet. Retry in a minute.'

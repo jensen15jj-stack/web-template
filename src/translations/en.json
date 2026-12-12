@@ -1721,5 +1721,17 @@
   "CancelBooking.confirmWithdraw": "Withdraw request",
   "CancelBooking.keep": "Keep booking",
   "CancelBooking.close": "Close",
-  "ProviderHighlights.serviceNote": "Military status is verified by American Neighbor and shown for information only. It is not an endorsement by the Department of Defense or any military branch."
+  "ProviderHighlights.serviceNote": "Military status is verified by American Neighbor and shown for information only. It is not an endorsement by the Department of Defense or any military branch.",
+  "LandingSections.difference.eyebrow": "Your task. Their mission.",
+  "LandingSections.difference.title": "The American Neighbor difference",
+  "LandingSections.difference.door.label": "Who comes to your door",
+  "LandingSections.difference.door.value": "A provider whose military service our team verified before they could list.",
+  "LandingSections.difference.pricing.label": "Pricing",
+  "LandingSections.difference.pricing.value": "The full price, including our service fee, shown before you book.",
+  "LandingSections.difference.wrong.label": "If something goes wrong",
+  "LandingSections.difference.wrong.value": "Clear cancellation and refund rules, and a 48-hour window to report a problem with a job.",
+  "LandingSections.difference.reliability.label": "Reliability",
+  "LandingSections.difference.reliability.value": "Reviews from real bookings on every profile, and strikes for providers who cancel.",
+  "LandingSections.difference.providers.label": "How providers are treated",
+  "LandingSections.difference.providers.value": "Free to list, and providers keep their full rate."
 }

@@ -1103,3 +1103,57 @@
   font-family: var(--fontFamilyHeading);
   font-weight: var(--fontWeightBold);
 }
+
+/* The American Neighbor difference (coded, replaces the Console chart image) */
+.differenceList {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 880px;
+  border: 1px solid var(--anLine);
+  border-radius: var(--anRadiusCard);
+  overflow: hidden;
+  background-color: var(--colorWhite);
+}
+
+.differenceRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--anLine);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  @media (--viewportMedium) {
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    padding: 18px 28px;
+    align-items: center;
+  }
+}
+
+.differenceLabel {
+  margin: 0;
+  font-size: 15px;
+  font-weight: var(--fontWeightBold);
+  color: var(--anNavy);
+}
+
+.differenceValue {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--anInk);
+}
+
+.differenceCheck {
+  flex-shrink: 0;
+  display: inline-flex;
+  margin-top: 3px;
+  color: var(--anGoldDark);
+}

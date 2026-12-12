@@ -14,6 +14,10 @@ const REVIEW_POINT_ICONS = { realBookings: 'check', bothSides: 'heart', onProfil
 const FAQ_KEYS = ['providers', 'verification', 'payment', 'government', 'area', 'becomeProvider'];
 const STARS = [1, 2, 3, 4, 5];
 
+// Rows of the "American Neighbor difference" table. Every line describes something the
+// platform actually does (see Terms of Service and the Trust page); no competitor claims.
+const DIFFERENCE_ROWS = ['door', 'pricing', 'wrong', 'reliability', 'providers'];
+
 /**
  * Explains how reviews work on the marketplace.
  * It deliberately shows no testimonials: real reviews appear on provider profiles and listings
@@ -146,6 +150,48 @@ export const SectionFaq = props => {
             <FormattedMessage id="LandingSections.faqLink" />
           </Link>
         </div>
+      </div>
+    </section>
+  );
+};
+
+/**
+ * "The American Neighbor difference": a factual list of what customers get, replacing the
+ * Console chart image. Copy lives in en.json (LandingSections.difference.*).
+ *
+ * @component
+ * @param {Object} props
+ * @param {string} props.sectionId id of the section
+ * @returns {JSX.Element} difference section
+ */
+export const SectionDifference = props => {
+  const { sectionId } = props;
+  return (
+    <section id={sectionId} className={css.section}>
+      <div className={css.inner}>
+        <header className={css.header}>
+          <p className={css.eyebrow}>
+            <FormattedMessage id="LandingSections.difference.eyebrow" />
+          </p>
+          <h2 className={css.titleStatic}>
+            <FormattedMessage id="LandingSections.difference.title" />
+          </h2>
+        </header>
+        <dl className={css.differenceList}>
+          {DIFFERENCE_ROWS.map(row => (
+            <div key={row} className={css.differenceRow}>
+              <dt className={css.differenceLabel}>
+                <FormattedMessage id={`LandingSections.difference.${row}.label`} />
+              </dt>
+              <dd className={css.differenceValue}>
+                <span className={css.differenceCheck} aria-hidden="true">
+                  <Icon name="check" size={18} />
+                </span>
+                <FormattedMessage id={`LandingSections.difference.${row}.value`} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

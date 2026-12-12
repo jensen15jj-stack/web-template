@@ -12,7 +12,12 @@ import {
   SectionIconCards,
   SectionTwoWays,
 } from './ConsoleSections';
-import { SectionReviewsInfo, SectionServiceArea, SectionFaq } from './CodedSections';
+import {
+  SectionReviewsInfo,
+  SectionServiceArea,
+  SectionFaq,
+  SectionDifference,
+} from './CodedSections';
 import SectionContactForm from './SectionContactForm';
 
 export const CUSTOM_SECTION_COMPONENTS = {
@@ -28,5 +33,6 @@ export const CUSTOM_SECTION_COMPONENTS = {
   reviewsInfo: { component: SectionReviewsInfo },
   serviceArea: { component: SectionServiceArea },
   faq: { component: SectionFaq },
+  differenceTable: { component: SectionDifference },
   contactForm: { component: SectionContactForm },
 };

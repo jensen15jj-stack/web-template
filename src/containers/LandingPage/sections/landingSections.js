@@ -7,6 +7,9 @@ const HERO_SOURCE_TYPES = ['hero', 'article'];
 // `needsBlocks` sections render their Console content blocks, so they only use the custom
 // design when the section actually has blocks.
 const NAMED_SECTION_TYPES = [
+  // The Console "Difference Chart" is an image; it is replaced by a coded, factual comparison
+  // (copy in en.json, LandingSections.difference.*) so every claim matches what the site does.
+  { pattern: /difference chart/i, type: 'differenceTable', needsBlocks: false },
   { pattern: /browse services/i, type: 'serviceTiles', needsBlocks: true },
   { pattern: /how it works/i, type: 'steps', needsBlocks: true },
   { pattern: /verified/i, type: 'checks', needsBlocks: true },

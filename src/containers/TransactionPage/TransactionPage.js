@@ -843,6 +843,8 @@ export const TransactionPageComponent = props => {
       className={detailsClassName}
       currentUser={currentUser}
       transactionId={transaction?.id}
+      lastTransition={transaction?.attributes?.lastTransition}
+      bookingStart={transaction?.booking?.attributes?.start}
       listing={listing}
       customer={customer}
       provider={provider}

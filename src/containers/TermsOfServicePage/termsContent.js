@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Terms of Service" Claude Doc. Update both together.
 
 const termsMarkdown = `
-Last updated: December 9, 2026
+Last updated: December 12, 2026
 
 ## 1. Agreement
 
@@ -61,7 +61,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 ## 6. Cancellations and refunds
 
-**How to cancel.** To cancel a confirmed booking, contact American Neighbor through the platform or at hello@americanneighbor.us. American Neighbor processes cancellations. The time we receive your request, not the time it is processed, decides which rule below applies.
+**How to cancel.** Use the "Cancel booking" button on the booking page, or "Withdraw request" before the Provider accepts. You will be asked for a reason, which is shared only with American Neighbor. If you can't use the button, contact us at hello@americanneighbor.us; the time we receive your message decides which rule below applies. Otherwise, the time you cancel decides it.
 
 **Customer cancellations.**
 

@@ -192,3 +192,15 @@ export const pastWorkSign = () => {
 export const pastWorkDelete = publicId => {
   return post('/api/past-work/delete', { publicId });
 };
+
+// American Neighbor: self-serve booking cancellation. See server/api/cancel-booking.js.
+export const cancelBookingPreview = txId => {
+  return request(`/api/bookings/${encodeURIComponent(txId)}/cancel`, {
+    method: methods.GET,
+    headers: { Accept: 'application/json' },
+  });
+};
+
+export const cancelBookingExecute = (txId, body) => {
+  return post(`/api/bookings/${encodeURIComponent(txId)}/cancel`, body);
+};

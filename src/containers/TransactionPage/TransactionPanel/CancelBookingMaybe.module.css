@@ -1,0 +1,127 @@
+@import '../../../styles/customMediaQueries.css';
+
+.closed {
+  margin: 18px 24px 0 24px;
+
+  @media (--viewportLarge) {
+    margin: 18px 0 0 0;
+  }
+}
+
+.openButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anMuted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--colorFail);
+  }
+}
+
+.root {
+  margin: 24px 24px 0 24px;
+  padding: 20px;
+  border: 1px solid var(--anLine);
+  border-left: 4px solid var(--colorFail);
+  border-radius: var(--anRadiusCard);
+  background-color: var(--colorWhite);
+
+  @media (--viewportMedium) {
+    padding: 24px;
+  }
+  @media (--viewportLarge) {
+    margin: 24px 0 0 0;
+  }
+}
+
+.title {
+  margin: 0 0 12px 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--anNavy);
+}
+
+.text {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  color: var(--anMuted);
+}
+
+.policy {
+  margin: 0 0 18px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--anNavy);
+  background-color: var(--anNavySubtle);
+}
+
+.policyWarning {
+  composes: policy;
+  background-color: var(--anGoldSubtle);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.note textarea {
+  min-height: 72px;
+}
+
+.private {
+  margin: -6px 0 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--anMuted);
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--colorFail);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.confirm {
+  width: auto;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: var(--anRadiusPill);
+  background-color: var(--colorFail);
+
+  &:hover,
+  &:focus {
+    background-color: #b3261e;
+  }
+}
+
+.keep {
+  padding: 10px 6px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--anNavy);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

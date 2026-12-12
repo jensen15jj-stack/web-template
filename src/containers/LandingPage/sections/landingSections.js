@@ -74,7 +74,18 @@ export const withCustomSections = pageData => {
   const insertAt = closingIndex >= 0 ? closingIndex : mapped.length;
   const withCoded = [...mapped.slice(0, insertAt), ...CODED_SECTIONS, ...mapped.slice(insertAt)];
 
-  return { ...pageData, sections: [hero, ...withCoded] };
+  // Background rhythm: white and light-grey sections alternate, with two navy anchors
+  // ("Who We Are" and the photo mission band). The mission band moves to just before the
+  // closing section so the two navy sections are never side by side.
+  const band = withCoded.filter(section => section.sectionType === 'missionBand');
+  const others = withCoded.filter(section => section.sectionType !== 'missionBand');
+  const closingAt = others.findIndex(section =>
+    CLOSING_SECTION_NAME.test(section?.sectionName || '')
+  );
+  const bandAt = closingAt >= 0 ? closingAt : others.length;
+  const ordered = [...others.slice(0, bandAt), ...band, ...others.slice(bandAt)];
+
+  return { ...pageData, sections: [hero, ...ordered] };
 };
 
 /**

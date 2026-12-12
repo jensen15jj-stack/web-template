@@ -65,7 +65,21 @@ describe('landingSections', () => {
     it('turns a section named "...mission" into the mission band (even without blocks)', () => {
       const mission = { sectionType: 'columns', sectionName: 'Our mission', blocks: [] };
       const result = withCustomSections({ sections: [hero, mission] });
-      expect(result.sections[1].sectionType).toEqual('missionBand');
+      expect(result.sections.map(s => s.sectionType)).toContain('missionBand');
+    });
+
+    it('moves the mission band to just before the closing section', () => {
+      const mission = { sectionType: 'columns', sectionName: 'Our mission', blocks: [] };
+      const result = withCustomSections({ sections: [hero, community, mission, closing] });
+      expect(result.sections.map(s => s.sectionType)).toEqual([
+        'heroSplit',
+        'communityRoles',
+        'reviewsInfo',
+        'serviceArea',
+        'faq',
+        'missionBand',
+        'twoWays',
+      ]);
     });
 
     it('adds reviews, service area and FAQ before the closing section', () => {

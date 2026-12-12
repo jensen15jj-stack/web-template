@@ -31,7 +31,7 @@ const DIFFERENCE_ROWS = ['door', 'pricing', 'wrong', 'reliability', 'providers']
 export const SectionReviewsInfo = props => {
   const { sectionId } = props;
   return (
-    <section id={sectionId} className={css.section}>
+    <section id={sectionId} className={classNames(css.section, css.sectionTinted)}>
       <div className={css.inner}>
         <header className={css.header}>
           <p className={css.stars} aria-hidden="true">
@@ -85,17 +85,17 @@ export const SectionServiceArea = props => {
     .filter(Boolean);
 
   return (
-    <section id={sectionId} className={classNames(css.section, css.sectionNavy)}>
+    <section id={sectionId} className={css.section}>
       <div className={classNames(css.inner, css.areaLayout)}>
         <div className={css.areaCopy}>
-          <p className={classNames(css.eyebrow, css.eyebrowOnNavy)}>
+          <p className={css.eyebrow}>
             <Icon name="pin" size={14} />
             <FormattedMessage id="LandingSections.areaEyebrow" />
           </p>
-          <h2 className={classNames(css.titleStatic, css.onNavy)}>
+          <h2 className={css.titleStatic}>
             <FormattedMessage id="LandingSections.areaTitle" />
           </h2>
-          <p className={classNames(css.descriptionStatic, css.onNavyMuted)}>
+          <p className={css.descriptionStatic}>
             <FormattedMessage id="LandingSections.areaDescription" />
           </p>
         </div>

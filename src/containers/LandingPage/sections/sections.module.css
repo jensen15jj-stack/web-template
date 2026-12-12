@@ -527,10 +527,10 @@
 
 .town {
   padding: 8px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--anLine);
   border-radius: var(--anRadiusPill);
-  background-color: rgba(255, 255, 255, 0.06);
-  color: var(--colorWhite);
+  background-color: var(--anNavySubtle);
+  color: var(--anNavy);
   font-size: 15px;
   line-height: 20px;
   font-weight: var(--fontWeightMedium);

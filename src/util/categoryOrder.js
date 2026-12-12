@@ -7,6 +7,7 @@ export const CATEGORY_ORDER = [
   'repair', // Home Repairs & Handyman
   'mounting', // Mounting & Installation
   'furniture', // Furniture Assembly
+  'military-gifts', // Military Gifts & Keepsakes (made to order, request a quote)
   'yard', // Yard Work & Lawn Care
   'moving', // Moving & Packing
   'Cleaning', // Cleaning Service
@@ -50,6 +51,7 @@ const ID_BY_NAME = {
   'home repairs & handyman': 'repair',
   'mounting & installation': 'mounting',
   'furniture assembly': 'furniture',
+  'military gifts & keepsakes': 'military-gifts',
   'yard work & lawn care': 'yard',
   'moving & packing': 'moving',
   'cleaning service': 'Cleaning',

@@ -1800,12 +1800,10 @@ export const mergeConfig = (configAsset = {}, defaultConfigs = {}) => {
     defaultConfigs.listingMinimumPriceSubUnits;
 
   // American Neighbor: main categories follow the site-wide order (src/util/categoryOrder.js).
+  // validateCategoryConfig returns the array of main categories (or undefined).
   const validatedCategories = validateCategoryConfig(configAsset.categories);
-  const validHostedCategories = validatedCategories?.categories
-    ? {
-        ...validatedCategories,
-        categories: sortByCategoryOrder(validatedCategories.categories, c => c.id),
-      }
+  const validHostedCategories = Array.isArray(validatedCategories)
+    ? sortByCategoryOrder(validatedCategories, c => c.id)
     : validatedCategories;
   const categoryConfiguration = getBuiltInCategorySpecs(validHostedCategories);
   const listingConfiguration = mergeListingConfig(

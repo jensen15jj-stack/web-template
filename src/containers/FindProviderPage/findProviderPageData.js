@@ -99,6 +99,12 @@ export const findProviderPageData = {
           'Expertise for your household or business.',
           'professional'
         ),
+        tile(
+          'military-gifts',
+          'Military Gifts & Keepsakes',
+          'Shadow boxes, awards, plaques and going-away gifts, made to order. Request a quote.',
+          'military-gifts'
+        ),
       ],
     },
     {

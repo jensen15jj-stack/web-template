@@ -14,7 +14,7 @@ These Terms work together with our Privacy Policy, which explains how we handle 
 
 ## 2. What American Neighbor is
 
-American Neighbor is an online marketplace. It connects Customers with Providers from the military community who offer home, trade and professional services.
+American Neighbor is an online marketplace. It connects Customers with Providers from the military community who offer home, trade and professional services, and made-to-order items such as shadow boxes, plaques and gifts.
 
 - **We are not a party to your service agreement.** The contract for each job is between the Customer and the Provider.
 - **Providers are independent.** They are not our employees, agents or partners. They choose their services, prices, hours and methods.
@@ -55,6 +55,8 @@ American Neighbor does not represent or speak for the U.S. Department of Defense
 ## 5. Bookings, pricing and payments
 
 **Booking.** A Customer sends a booking request. The booking is confirmed only when the Provider accepts it. Quote listings start with a request, and the price is agreed before booking.
+
+**Made-to-order items.** Items such as shadow boxes, awards, plaques and gifts are made to order through a quote. The quote sets the price, what will be made, and how and when it will be delivered or picked up. The Provider makes and delivers the item and is responsible for its quality and for following any law that applies to selling it. Official seals, emblems and service or unit logos may only be used where the Provider holds any license required, or on items the Customer supplies, such as their own medals, patches or flag. If an item is not delivered, or is materially different from the agreed quote, contact us within 48 hours of the agreed delivery or pickup date. Once work has started, a change of mind is not a reason for a refund.
 
 **Prices and the service fee.** Each Provider sets their own rate (the "Provider Rate"). Customers also pay American Neighbor a service fee of 12% of the Provider Rate, with a $5.00 minimum. Listings show the total a Customer pays: the Provider Rate plus the service fee. Checkout shows the Provider Rate and the service fee as separate lines. For each completed booking, the Provider receives the full Provider Rate, less only any refund or chargeback under these Terms. American Neighbor charges Providers no commission and pays its own payment-processing costs. The service fee is refunded when a booking is declined, expires, is cancelled by the Provider, or is cancelled by the Customer 24 hours or more before the start time. It is not refunded for cancellations less than 24 hours before the start time or for no-shows (see Section 6).
 

@@ -7,6 +7,11 @@ import { FormattedMessage, useIntl } from '../../../util/reactIntl';
 import { propTypes } from '../../../util/types';
 import * as validators from '../../../util/validators';
 import { getPropsForCustomUserFieldInputs } from '../../../util/userHelpers';
+import {
+  filterOffDutyFieldProps,
+  getServiceStatusFromFormValues,
+  stripOffDutyUnlessActiveDuty,
+} from '../../../util/serviceMember';
 
 import { Form, PrimaryButton, FieldTextInput, CustomExtendedDataField } from '../../../components';
 
@@ -33,6 +38,9 @@ const isPasswordUsedMoreThanOnce = formValues => {
 const SignupFormComponent = props => (
   <FinalForm
     {...props}
+    onSubmit={(values, ...rest) =>
+      props.onSubmit(stripOffDutyUnlessActiveDuty(values, props.userFields), ...rest)
+    }
     mutators={{ ...arrayMutators }}
     initialValues={{ userType: props.preselectedUserType || getSoleUserTypeMaybe(props.userTypes) }}
     render={formRenderProps => {
@@ -102,7 +110,12 @@ const SignupFormComponent = props => (
 
       // Custom user fields. Since user types are not supported here,
       // only fields with no user type id limitation are selected.
-      const userFieldProps = getPropsForCustomUserFieldInputs(userFields, userType);
+      // American Neighbor: the off-duty employment question is only for Active Duty.
+      const userFieldProps = filterOffDutyFieldProps(
+        getPropsForCustomUserFieldInputs(userFields, userType),
+        getServiceStatusFromFormValues(values),
+        userFields
+      );
 
       const noUserTypes = !userType && !(userTypes?.length > 0);
       const userTypeConfig = userTypes.find(config => config.userType === userType);

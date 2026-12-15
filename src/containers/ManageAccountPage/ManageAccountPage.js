@@ -15,6 +15,11 @@ import {
   pickUserFieldsData,
 } from '../../util/userHelpers';
 import { pathByRouteName } from '../../util/routes';
+import {
+  isActiveDutyStatus,
+  OFF_DUTY_FIELD_KEY,
+  SERVICE_STATUS_FIELD_KEY,
+} from '../../util/serviceMember';
 
 import { isScrollingDisabled } from '../../ducks/ui.duck';
 
@@ -64,7 +69,12 @@ export const ManageAccountPageComponent = props => {
   const { userType } = publicData || {};
 
   const { userFields, userTypes = [] } = config.user;
-  const nonPublicUserFields = userFields.filter(uf => ['private', 'protected'].includes(uf.scope));
+  // American Neighbor: the off-duty employment question is only shown to Active Duty providers.
+  const isActiveDuty = isActiveDutyStatus(publicData?.[SERVICE_STATUS_FIELD_KEY], userFields);
+  const nonPublicUserFields = userFields.filter(
+    uf =>
+      ['private', 'protected'].includes(uf.scope) && (isActiveDuty || uf.key !== OFF_DUTY_FIELD_KEY)
+  );
   const userTypeConfig = userTypes.find(config => config.userType === userType);
 
   const hasUserTypeFields =

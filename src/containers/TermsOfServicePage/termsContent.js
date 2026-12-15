@@ -2,7 +2,7 @@
 // Source of truth: the "American Neighbor Terms of Service" Claude Doc. Update both together.
 
 const termsMarkdown = `
-Last updated: December 12, 2026
+Last updated: December 15, 2026
 
 ## 1. Agreement
 
@@ -43,12 +43,18 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Showing up as booked and doing the work in a safe, professional way.
 - Keeping your branch and service status current. Update it if it changes, for example from Active Duty to Veteran, or from Reserve to Retired.
 
-**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them, including getting any approval their command requires before listing. Providers offer services in their personal capacity only. In their profile, listings and messages, Providers may not:
+**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them. Active Duty Providers must have their off-duty employment request routed and on file with their command before they list any service, and must confirm this when they sign up. Providers offer services in their personal capacity only.
 
-- Use photos of themselves in uniform or wearing an identifying device such as a badge, lanyard or CAC.
-- Use a military rank or official title in their display name, listing titles or descriptions. Branch and service status appear only in the verified profile field.
-- Use unit patches, seals, emblems, or Department of Defense or military service logos.
+**No government resources or duty time.** Providers may not use government property, government-furnished equipment (GFE), government vehicles, tools, computers, phones, email or networks, or official duty time, to offer, advertise, schedule, discuss or perform any service booked through American Neighbor. All work must be done on your own time, with your own equipment and materials.
+
+**Your page.** In their profile, listings, photos and messages, Providers may not:
+
+- Upload or use photos of themselves in uniform, including PT uniforms, or wearing an identifying device such as a badge, lanyard or CAC.
+- Use a military rank or official title anywhere on their page, including their display name, profile, listing titles, descriptions and photos.
+- Name their military unit, squadron, ship, command or duty station, or use unit patches, seals, emblems, or Department of Defense or military service logos.
 - Say or suggest that the military, a unit or an installation approves of their business.
+
+Branch and service status appear only in the verified profile field. We may remove content that breaks these rules, and suspend or remove Providers who break them.
 
 American Neighbor does not represent or speak for the U.S. Department of Defense (also called the Department of War) or any service branch. Military status shown on the platform is for information only and is not an endorsement, certification or license.
 

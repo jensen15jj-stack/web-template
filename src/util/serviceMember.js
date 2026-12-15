@@ -10,6 +10,71 @@
 export const BRANCH_FIELD_KEY = 'branch';
 export const SERVICE_STATUS_FIELD_KEY = 'serviceStatus';
 
+/**
+ * Off-duty employment attestation (Console user field, private, provider only).
+ * Shown and required only when the service status is Active Duty. Veterans,
+ * Retirees, and Guard/Reserve members never see it.
+ */
+export const OFF_DUTY_FIELD_KEY = 'offDutyApproval';
+const SERVICE_STATUS_FORM_NAME = `pub_${SERVICE_STATUS_FIELD_KEY}`;
+
+const normalize = s => `${s || ''}`.toLowerCase().replace(/[^a-z]/g, '');
+
+/**
+ * True when the given serviceStatus option value means Active Duty. Matches on the
+ * Console option label ("Active Duty") or the option ID ("active-duty", "activeDuty").
+ * @param {string} statusValue option value saved in publicData.serviceStatus
+ * @param {Array} userFields config.user.userFields
+ * @returns {boolean}
+ */
+export const isActiveDutyStatus = (statusValue, userFields) => {
+  if (!statusValue) {
+    return false;
+  }
+  const label = getOptionLabel(userFields, SERVICE_STATUS_FIELD_KEY, statusValue);
+  return normalize(label) === 'activeduty' || normalize(statusValue) === 'activeduty';
+};
+
+const isOffDutyFieldProp = fieldProp => fieldProp?.fieldConfig?.key === OFF_DUTY_FIELD_KEY;
+
+/**
+ * Drops the off-duty field from a list of user field input props unless the
+ * person is Active Duty.
+ * @param {Array} userFieldProps from getPropsForCustomUserFieldInputs
+ * @param {string} statusValue current serviceStatus value
+ * @param {Array} userFields config.user.userFields
+ * @returns {Array}
+ */
+export const filterOffDutyFieldProps = (userFieldProps, statusValue, userFields) =>
+  isActiveDutyStatus(statusValue, userFields)
+    ? userFieldProps
+    : (userFieldProps || []).filter(fp => !isOffDutyFieldProp(fp));
+
+/**
+ * Reads the serviceStatus value out of sign-up form values.
+ * @param {Object} values form values
+ * @returns {string|undefined}
+ */
+export const getServiceStatusFromFormValues = values => values?.[SERVICE_STATUS_FORM_NAME];
+
+/**
+ * Removes any off-duty answer from sign-up form values when the person is not Active Duty
+ * (for example, they picked Active Duty, answered, then switched to Veteran).
+ * @param {Object} values form values
+ * @param {Array} userFields config.user.userFields
+ * @returns {Object}
+ */
+export const stripOffDutyUnlessActiveDuty = (values, userFields) => {
+  if (isActiveDutyStatus(getServiceStatusFromFormValues(values), userFields)) {
+    return values;
+  }
+  const cleaned = { ...values };
+  ['priv', 'prot', 'pub'].forEach(prefix => {
+    delete cleaned[`${prefix}_${OFF_DUTY_FIELD_KEY}`];
+  });
+  return cleaned;
+};
+
 const getOptionLabel = (userFields, key, value) => {
   if (!value) {
     return null;

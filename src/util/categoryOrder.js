@@ -12,6 +12,7 @@ export const CATEGORY_ORDER = [
   'moving', // Moving & Packing
   'Cleaning', // Cleaning Service
   'Trades', // Skilled Trades
+  'auto', // Auto Services (repairs, maintenance, detailing)
   'pet-care', // Pet Care
   'professional', // Professional Service
   'other', // Other
@@ -56,6 +57,7 @@ const ID_BY_NAME = {
   'moving & packing': 'moving',
   'cleaning service': 'Cleaning',
   'skilled trades': 'Trades',
+  'auto services': 'auto',
   'pet care': 'pet-care',
   'professional service': 'professional',
   other: 'other',

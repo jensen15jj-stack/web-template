@@ -88,6 +88,12 @@ export const findProviderPageData = {
           'Trades'
         ),
         tile(
+          'auto',
+          'Auto Services',
+          'Repairs, maintenance, and detailing, at your place or theirs.',
+          'auto'
+        ),
+        tile(
           'pet-care',
           'Pet Care',
           'Dog walking, pet sitting, and drop-in visits.',

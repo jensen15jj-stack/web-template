@@ -123,6 +123,14 @@ const paths = {
       <path d="M12 7c-1.5-3-5-3.5-5-1.5S10 7 12 7Zm0 0c1.5-3 5-3.5 5-1.5S14 7 12 7Z" />
     </>
   ),
+  car: (
+    <>
+      <path d="M5 16H3v-4l2-5h14l2 5v4h-2" />
+      <path d="M3 12h18M9 16h6" />
+      <circle cx="7" cy="16.5" r="1.8" />
+      <circle cx="17" cy="16.5" r="1.8" />
+    </>
+  ),
   pin: (
     <>
       <path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" />
@@ -148,6 +156,7 @@ export const Icon = ({ name, size, ...rest }) => (
 // Pick an icon from words in a title, e.g. a service category or a verification check.
 const KEYWORD_ICONS = [
   [/gift|keepsake|shadow ?box|plaque|award/i, 'gift'],
+  [/\bauto\b|\bcars?\b|vehicle|mechanic|detailing/i, 'car'],
   [/furniture|assembly/i, 'sofa'],
   [/mov|pack|haul/i, 'truck'],
   [/mount|install|tv/i, 'screen'],

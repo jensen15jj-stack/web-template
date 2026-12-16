@@ -41,7 +41,7 @@ export const aboutPageData = {
           'mission',
           'shield',
           'Our mission',
-          'Give neighbors confidence in who they are inviting into their homes and businesses, by connecting them with verified members of the military community who run their own businesses.'
+          'Give neighbors confidence in who they\'re inviting into their homes and businesses, by connecting them with independent, verified providers from the military community.'
         ),
         card(
           'tribute',

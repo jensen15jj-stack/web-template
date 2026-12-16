@@ -32,6 +32,15 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 
 **Who can be a Provider.** At launch, Providers must be current or former members of the U.S. Armed Forces: Active Duty, National Guard, Reserve, Veterans or Retirees. We may expand eligibility later.
 
+**Choosing your service status.**
+
+- **Active Duty:** you serve full time. This includes National Guard and Reserve members on full-time orders, such as AGR, mobilization, or other active duty orders.
+- **National Guard or Reserve:** you are a traditional, part-time member who drills and does annual training, and you are not on full-time orders.
+- **Veteran:** you served and have separated.
+- **Retired:** you are a military retiree, including Guard and Reserve retirees.
+
+If a National Guard or Reserve member goes on full-time orders, they must change their status to Active Duty for as long as the orders last.
+
 **How we verify.** We currently verify military service visually, by reviewing proof you show us. We do not keep copies of the documents you show us. We may later use a third-party verification service. We may decline or remove any Provider at our discretion. Verification confirms military affiliation only. It is not a background check, skills check or guarantee of work quality.
 
 **Provider responsibilities.** As a Provider, you are responsible for:
@@ -41,11 +50,11 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Your own taxes, tools, materials, safety and helpers.
 - Describing your services, pricing and availability accurately.
 - Showing up as booked and doing the work in a safe, professional way.
-- Keeping your branch and service status current. Update it if it changes, for example from Active Duty to Veteran, or from Reserve to Retired.
+- Keeping your branch and service status current. Update it if it changes, for example from Active Duty to Veteran, from Reserve to Active Duty when you start full-time orders, or from Reserve to Retired.
 
-**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them. Active Duty Providers must have their off-duty employment request routed and on file with their command before they list any service, and must confirm this when they sign up. Providers offer services in their personal capacity only.
+**Military conduct.** Active Duty, National Guard and Reserve Providers are responsible for following any off-duty employment rules that apply to them. National Guard and Reserve Providers must follow their unit's rules on civilian work. Active Duty Providers must have their off-duty employment request routed and on file with their command before they list any service, and must confirm this when they sign up. Providers offer services in their personal capacity only.
 
-**No government resources or duty time.** Providers may not use government property, government-furnished equipment (GFE), government vehicles, tools, computers, phones, email or networks, or official duty time, to offer, advertise, schedule, discuss or perform any service booked through American Neighbor. All work must be done on your own time, with your own equipment and materials.
+**No government resources or duty time.** Providers may not use government property, government-furnished equipment (GFE), government vehicles, tools, computers, phones, email or networks, or official duty time (including drill and annual training for National Guard and Reserve members), to offer, advertise, schedule, discuss or perform any service booked through American Neighbor. All work must be done on your own time, with your own equipment and materials.
 
 **Your page.** In their profile, listings, photos and messages, Providers may not:
 

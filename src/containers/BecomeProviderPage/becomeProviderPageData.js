@@ -107,8 +107,8 @@ export const becomeProviderPageData = {
         card(
           'activeduty',
           'shield',
-          'Serving on Active Duty or on orders?',
-          'Most Active Duty members, and National Guard and Reserve members while on orders, need written approval from their chain of command before taking off-duty work. Check with your supervisor or legal office before you list your services. Drilling National Guard and Reserve members should follow their unit\'s rules on civilian work. Promote your business in your personal capacity only: no photos in uniform, no rank or official title in your name or listings, and no unit patches, seals or military logos.'
+          'Serving on Active Duty or full-time orders?',
+          'If you serve full time, including National Guard and Reserve members on full-time orders (AGR, mobilized or other active duty orders), choose Active Duty when you sign up. Your Off-Duty Employment request must be routed and on file with your command before you list services, and your branch and status are not shown publicly. Traditional, part-time National Guard and Reserve members who are not on full-time orders choose National Guard or Reserve and follow their unit\'s rules on civilian work. No one may work or promote their business during duty time, including drill and annual training. Promote your business in your personal capacity only: no photos in uniform, no rank or official title in your name or listings, and no unit patches, seals or military logos.'
         ),
         card(
           'own-business',

@@ -45,3 +45,31 @@ describe('serviceMember off-duty helpers', () => {
     expect(stripOffDutyUnlessActiveDuty(ad, userFields)).toEqual(ad);
   });
 });
+
+describe('public service line', () => {
+  const { getServiceLine, getServiceParts } = require('./serviceMember');
+  const config = {
+    user: {
+      userFields: [
+        ...userFields,
+        { key: 'branch', enumOptions: [{ option: 'air-force', label: 'Air Force' }] },
+      ],
+    },
+  };
+  const userWith = status => ({
+    attributes: { profile: { publicData: { branch: 'air-force', serviceStatus: status } } },
+  });
+
+  it('hides branch and status for Active Duty', () => {
+    expect(getServiceLine(userWith('active-duty'), config)).toBe(null);
+    expect(getServiceParts(userWith('active-duty'), config)).toEqual({
+      branch: null,
+      status: null,
+    });
+  });
+
+  it('shows branch and status for Veterans and Retirees', () => {
+    expect(getServiceLine(userWith('veteran'), config)).toBe('Air Force Veteran');
+    expect(getServiceLine(userWith('retired'), config)).toBe('Air Force Retired');
+  });
+});

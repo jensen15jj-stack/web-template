@@ -4,7 +4,8 @@
  * Branch and service status are Console user fields (Users > User fields) with IDs
  * `branch` and `serviceStatus`. Labels come from the option names set in Console, so
  * renaming an option there (e.g. "Marines" -> "Marine Corps") updates the site with no code change.
- * Ranks and bases are intentionally never shown.
+ * Ranks and bases are intentionally never shown. Active Duty providers show neither branch nor
+ * status (see isActiveDutyStatus); Guard, Reserve, Veteran and Retired providers do.
  */
 
 export const BRANCH_FIELD_KEY = 'branch';
@@ -93,6 +94,12 @@ export const getServiceLine = (user, config) => {
   const publicData = user?.attributes?.profile?.publicData || {};
   const userFields = config?.user?.userFields || [];
 
+  // Active Duty providers never show branch or status publicly (ethics: no use of a current
+  // government position to promote a private business).
+  if (isActiveDutyStatus(publicData[SERVICE_STATUS_FIELD_KEY], userFields)) {
+    return null;
+  }
+
   const branch = getOptionLabel(userFields, BRANCH_FIELD_KEY, publicData[BRANCH_FIELD_KEY]);
   const status = getOptionLabel(
     userFields,
@@ -113,6 +120,9 @@ export const getServiceLine = (user, config) => {
 export const getServiceParts = (user, config) => {
   const publicData = user?.attributes?.profile?.publicData || {};
   const userFields = config?.user?.userFields || [];
+  if (isActiveDutyStatus(publicData[SERVICE_STATUS_FIELD_KEY], userFields)) {
+    return { branch: null, status: null };
+  }
   return {
     branch: getOptionLabel(userFields, BRANCH_FIELD_KEY, publicData[BRANCH_FIELD_KEY]),
     status: getOptionLabel(

@@ -58,7 +58,7 @@ export const becomeProviderPageData = {
           'credential',
           'shield',
           'A community built on service',
-          'Every provider is verified as Active Duty, National Guard, Reserve, Veteran or Retiree. Your branch and status appear on your profile, like "Army National Guard" or "Air Force Retired," so neighbors know you are part of the military community. Military status is shown for information only. It is not a license, a qualification or an endorsement by the Department of Defense.'
+          'Every provider is verified as Active Duty, National Guard, Reserve, Veteran or Retiree. For National Guard, Reserve, Veteran and Retiree providers, your branch and status appear on your profile, like "Army National Guard" or "Air Force Retired." For Active Duty providers, we do not show branch or status publicly. Military status is shown for information only. It is not a license, a qualification or an endorsement by the Department of Defense.'
         ),
         card(
           'yours',

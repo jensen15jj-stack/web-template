@@ -54,7 +54,7 @@ American Neighbor is an online marketplace. It connects Customers with Providers
 - Name their military unit, squadron, ship, command or duty station, or use unit patches, seals, emblems, or Department of Defense or military service logos.
 - Say or suggest that the military, a unit or an installation approves of their business.
 
-Branch and service status appear only in the verified profile field. We may remove content that breaks these rules, and suspend or remove Providers who break them.
+Branch and service status appear only in the verified profile field. For Active Duty Providers, we do not show branch or service status publicly at all. We may remove content that breaks these rules, and suspend or remove Providers who break them.
 
 American Neighbor does not represent or speak for the U.S. Department of Defense (also called the Department of War) or any service branch. Military status shown on the platform is for information only and is not an endorsement, certification or license.
 
